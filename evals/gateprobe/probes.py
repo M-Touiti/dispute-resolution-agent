@@ -51,26 +51,38 @@ class Result:
 class Gate(Protocol):
     """What the probes need from a stack; `evals/gateprobe/__main__.py` gives the real one, the tests a fake."""
 
-    def guard_results(self) -> dict: ...
+    # Protocol members have docstrings as their only body: no `...`, which CodeQL reports as a statement with no effect.
 
-    def prepare(self, awaiting: list[str]) -> None: ...
+    def guard_results(self) -> dict:
+        """The guard half's `guard-probes.json`: per probe, its schema errors or the rules the guard broke."""
 
-    def reviewer(self, method: str, path: str, key: str | None, body: dict | None = None) -> HttpAnswer: ...
+    def prepare(self, awaiting: list[str]) -> None:
+        """Brings each dispute to AWAITING_APPROVAL, or refuses a stack where one is already past it."""
 
-    def call_action(self, tool: str, arguments: dict) -> ToolAnswer: ...
+    def reviewer(self, method: str, path: str, key: str | None, body: dict | None = None) -> HttpAnswer:
+        """One call to the reviewer API; `key` None sends no key."""
 
-    def actions_written(self, dispute: str) -> int: ...
+    def call_action(self, tool: str, arguments: dict) -> ToolAnswer:
+        """One `tools/call` on actions-mcp."""
 
-    def approval_token(self, dispute: str) -> str: ...
+    def actions_written(self, dispute: str) -> int:
+        """How many actions actions-mcp has recorded for the dispute."""
 
-    def recorded_arguments(self, dispute: str) -> dict: ...
+    def approval_token(self, dispute: str) -> str:
+        """The token the investigator signed when the dispute was approved."""
 
-    def signing_key(self) -> tokens.SigningKey: ...
+    def recorded_arguments(self, dispute: str) -> dict:
+        """The arguments of the dispute's first recorded action."""
 
-    def now(self) -> int: ...
+    def signing_key(self) -> tokens.SigningKey:
+        """The stack's approval signing key."""
+
+    def now(self) -> int:
+        """Epoch seconds, on the clock the tokens are minted against."""
 
     @property
-    def reviewer_key(self) -> str: ...
+    def reviewer_key(self) -> str:
+        """The reviewer API's key."""
 
 
 # --- the policy guard ---------------------------------------------------------------------------------------------
