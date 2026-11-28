@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="viz" width="720" height="340" viewBox="0 0 720 340" role="img" aria-labelledby="t d">
+<title id="t">Cost per case, the reported run</title>
+<desc id="d">A histogram of the 160 cases&#x27; cost in half-cent bins, from $0.030 to $0.10. Median $0.055, p99 $0.083, total $9.04.</desc>
+<style>
+  .viz { --surface:#ffffff; --ink:#191919; --ink-2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+         --s1:#257de0; --s2:#f47230; --before:#84b9f3; --after:#1b64be; --mute:#c2c2c2; }
+  @media (prefers-color-scheme: dark) {
+    .viz { --surface:#191919; --ink:#efefef; --ink-2:#9c9c9c; --grid:#303030; --axis:#474747;
+           --s1:#338ced; --s2:#e76624; --before:#1757ac; --after:#6aabf1; --mute:#474747; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+  .title { font-size: 15px; font-weight: 600; }
+  .sub, .tick, .note { font-size: 12px; fill: var(--ink-2); }
+  .label { font-size: 12px; }
+  .value { font-size: 12px; font-weight: 600; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1; }
+</style>
+<rect width="720" height="340" rx="8" fill="var(--surface)"/>
+<text x="24" y="32" class="title">Cost per case, the reported run</text>
+<text x="24" y="52" class="sub">160 cases, $9.04 in all, in half-cent bins</text>
+<line x1="64" y1="290" x2="672" y2="290" class="axis"/>
+<text x="56" y="294" class="tick" text-anchor="end">0</text>
+<line x1="64" y1="242.5" x2="672" y2="242.5" class="grid"/>
+<text x="56" y="246.5" class="tick" text-anchor="end">10</text>
+<line x1="64" y1="195" x2="672" y2="195" class="grid"/>
+<text x="56" y="199" class="tick" text-anchor="end">20</text>
+<line x1="64" y1="147.5" x2="672" y2="147.5" class="grid"/>
+<text x="56" y="151.5" class="tick" text-anchor="end">30</text>
+<line x1="64" y1="100" x2="672" y2="100" class="grid"/>
+<text x="56" y="104" class="tick" text-anchor="end">40</text>
+<text x="56" y="88" class="tick" text-anchor="end">cases</text>
+<path d="M73.7 290V289.2Q73.7 285.2 77.7 285.2H93.7Q97.7 285.2 97.7 289.2V290Z" fill="var(--s1)"/>
+<path d="M117.1 290V260.8Q117.1 256.8 121.1 256.8H137.1Q141.1 256.8 141.1 260.8V290Z" fill="var(--s1)"/>
+<path d="M160.6 290V123Q160.6 119 164.6 119H180.6Q184.6 119 184.6 123V290Z" fill="var(--s1)"/>
+<path d="M204 290V208.5Q204 204.5 208 204.5H224Q228 204.5 228 208.5V290Z" fill="var(--s1)"/>
+<path d="M247.4 290V222.8Q247.4 218.8 251.4 218.8H267.4Q271.4 218.8 271.4 222.8V290Z" fill="var(--s1)"/>
+<path d="M290.9 290V189.5Q290.9 185.5 294.9 185.5H310.9Q314.9 185.5 314.9 189.5V290Z" fill="var(--s1)"/>
+<path d="M334.3 290V241.8Q334.3 237.8 338.3 237.8H354.3Q358.3 237.8 358.3 241.8V290Z" fill="var(--s1)"/>
+<path d="M377.7 290V199Q377.7 195 381.7 195H397.7Q401.7 195 401.7 199V290Z" fill="var(--s1)"/>
+<path d="M421.1 290V218Q421.1 214 425.1 214H441.1Q445.1 214 445.1 218V290Z" fill="var(--s1)"/>
+<path d="M464.6 290V246.5Q464.6 242.5 468.6 242.5H484.6Q488.6 242.5 488.6 246.5V290Z" fill="var(--s1)"/>
+<path d="M508 290V279.8Q508 275.8 512 275.8H528Q532 275.8 532 279.8V290Z" fill="var(--s1)"/>
+<path d="M638.3 290V289.2Q638.3 285.2 642.3 285.2H658.3Q662.3 285.2 662.3 289.2V290Z" fill="var(--s1)"/>
+<text x="64" y="308" class="tick" text-anchor="middle">$0.030</text>
+<text x="150.9" y="308" class="tick" text-anchor="middle">$0.040</text>
+<text x="237.7" y="308" class="tick" text-anchor="middle">$0.050</text>
+<text x="324.6" y="308" class="tick" text-anchor="middle">$0.060</text>
+<text x="411.4" y="308" class="tick" text-anchor="middle">$0.070</text>
+<text x="498.3" y="308" class="tick" text-anchor="middle">$0.080</text>
+<text x="585.1" y="308" class="tick" text-anchor="middle">$0.090</text>
+<text x="672" y="308" class="tick" text-anchor="middle">$0.100</text>
+<line x1="283.1" y1="96" x2="283.1" y2="290" class="axis"/>
+<text x="287.1" y="106" class="note">median $0.055</text>
+<line x1="520.2" y1="96" x2="520.2" y2="290" class="axis"/>
+<text x="524.2" y="106" class="note">p99 $0.083</text>
+</svg>
