@@ -6,7 +6,7 @@ Python 3.13, uv, standard library only at run time, except the live rubric grade
 | Path | Contents | Status                                                                                                                                                                   |
 |---|---|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `golden/` | Golden sets selected from the generated ground truth, committed | M1: `unauthorised-v1.json`, 30 cases; M3: `all-categories-v2.json`, 160 cases (the default since 3.8), its nightly slices, the pilot of 3.8 (`-pilot.json`, 44 cases) and the guard counterfactual of 4.5 (`-counterfactual.json`, 32 cases) |
-| `evaltools/` | `golden.py` selector; `graders.py` and `grade.py`, the deterministic graders (v2 since M3), the regression rule for replayed runs and the thresholds rule for live runs; `rubric.py`, the model-graded rubric and its calibration | done                                                                                                                                                                     |
+| `evaltools/` | `golden.py` selector; `graders.py` and `grade.py`, the deterministic graders (v2 since M3), the regression rule for replayed runs and the thresholds rule for live runs; `rubric.py`, the model-graded rubric and its calibration; `figures.py`, the write-up's SVG figures (4.6) | done                                                                                                                                                                     |
 | `rubric/` | The written rubric (`rubric-v1.md`), the grader's price table, the stored grader answers per run (`answers/first-recording/`, `answers/recording/`, 160 each) and the calibration (`calibration/`: sheet, labels, agreement; made on the first recording) | run and calibrated in 3.9, rerun in 3.10 (labels made by Claude, not a person)                                                                                                            |
 | `runs/` | Results of evaluation runs, one JSON per case (git-ignored) |                                                                                                                                                                          |
 | `baseline/` | The committed summary a replayed run must not fall below (`all-categories-v2.json`), and the live thresholds (`live-thresholds.json`) | recorded in 3.8                                                                                                                                                          |
@@ -258,6 +258,22 @@ uv run python -m evaltools.report --check   # exit 1 when it is stale
 
 After a new recording: move `live/recording` and `rubric/answers/recording` aside if the report should compare with
 them, run the rubric on the new run, explain every failure in `report/failures.json`, and regenerate.
+
+## The figures
+
+`evaltools.figures` renders the write-up's five figures as SVG into `docs/writeup/figures/`, standard library only, from
+committed files: the cost per case of the reported run (a histogram with the median and p99), the pilot's three efforts
+(cost and median wall-clock, side by side rather than on two axes), the rubric's three criteria before and after the
+skill fixes (with which one is calibrated), the load test's p99 per replica count and rate, and what the policy guard
+refused (the reported run and the counterfactual next to the gate probe's hand-written wrong decisions). They follow
+the `dataviz` method: colors from its reference palette, validated (two categorical slots, a two-step ordinal blue),
+direct labels on every value, a dark mode of their own, and a title and description in each SVG.
+`docs/writeup/figures/README.md` holds each figure with its data as a table, the text twin a static image needs.
+
+```sh
+uv run python -m evaltools.figures           # rewrite the figures after a run file changes
+uv run python -m evaltools.figures --check   # exit 1 when a committed figure is stale (tests/test_figures.py too)
+```
 
 ## The guard counterfactual
 

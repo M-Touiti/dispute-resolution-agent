@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="viz" width="720" height="270" viewBox="0 0 720 270" role="img" aria-labelledby="t d">
+<title id="t">The rubric&#x27;s three criteria, before and after the skill fixes</title>
+<desc id="d">The share of cases each criterion passed, on the first recording and on the reported run after two skills were fixed. faithful: 149/160 then 157/160; evidence_check_complete: 136/160 then 160/160; merchant_request_clear: 17/25 then 17/25. Only evidence_check_complete is calibrated.</desc>
+<style>
+  .viz { --surface:#ffffff; --ink:#191919; --ink-2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+         --s1:#257de0; --s2:#f47230; --before:#84b9f3; --after:#1b64be; --mute:#c2c2c2; }
+  @media (prefers-color-scheme: dark) {
+    .viz { --surface:#191919; --ink:#efefef; --ink-2:#9c9c9c; --grid:#303030; --axis:#474747;
+           --s1:#338ced; --s2:#e76624; --before:#1757ac; --after:#6aabf1; --mute:#474747; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+  .title { font-size: 15px; font-weight: 600; }
+  .sub, .tick, .note { font-size: 12px; fill: var(--ink-2); }
+  .label { font-size: 12px; }
+  .value { font-size: 12px; font-weight: 600; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1; }
+</style>
+<rect width="720" height="270" rx="8" fill="var(--surface)"/>
+<text x="24" y="32" class="title">The rubric&#x27;s three criteria, before and after the skill fixes</text>
+<text x="24" y="52" class="sub">Pass rate per criterion; only a calibrated criterion is a metric, the others are the grader&#x27;s verdicts</text>
+<rect x="24" y="71" width="10" height="10" rx="2" fill="var(--before)"/>
+<text x="40" y="80" class="label">first recording</text>
+<rect x="153" y="71" width="10" height="10" rx="2" fill="var(--after)"/>
+<text x="169" y="80" class="label">reported run</text>
+<line x1="250" y1="104" x2="250" y2="248" class="axis"/>
+<text x="250" y="264" class="tick" text-anchor="middle">0%</text>
+<line x1="337.5" y1="104" x2="337.5" y2="248" class="grid"/>
+<text x="337.5" y="264" class="tick" text-anchor="middle">25%</text>
+<line x1="425" y1="104" x2="425" y2="248" class="grid"/>
+<text x="425" y="264" class="tick" text-anchor="middle">50%</text>
+<line x1="512.5" y1="104" x2="512.5" y2="248" class="grid"/>
+<text x="512.5" y="264" class="tick" text-anchor="middle">75%</text>
+<line x1="600" y1="104" x2="600" y2="248" class="grid"/>
+<text x="600" y="264" class="tick" text-anchor="middle">100%</text>
+<text x="24" y="126" class="label">faithful</text>
+<text x="24" y="142" class="note">not calibrated</text>
+<line x1="575.9" y1="128" x2="593.4" y2="128" class="axis"/>
+<circle cx="575.9" cy="128" r="5" fill="var(--before)" stroke="var(--surface)" stroke-width="2"/>
+<circle cx="593.4" cy="128" r="5" fill="var(--after)" stroke="var(--surface)" stroke-width="2"/>
+<text x="565.9" y="132" class="tick" text-anchor="end">149/160</text>
+<text x="603.4" y="132" class="value">157/160</text>
+<text x="24" y="174" class="label">evidence_check_complete</text>
+<text x="24" y="190" class="note">calibrated</text>
+<line x1="547.5" y1="176" x2="600" y2="176" class="axis"/>
+<circle cx="547.5" cy="176" r="5" fill="var(--before)" stroke="var(--surface)" stroke-width="2"/>
+<circle cx="600" cy="176" r="5" fill="var(--after)" stroke="var(--surface)" stroke-width="2"/>
+<text x="537.5" y="180" class="tick" text-anchor="end">136/160</text>
+<text x="610" y="180" class="value">160/160</text>
+<text x="24" y="222" class="label">merchant_request_clear</text>
+<text x="24" y="238" class="note">not calibrated</text>
+<line x1="488" y1="224" x2="488" y2="224" class="axis"/>
+<circle cx="488" cy="224" r="5" fill="var(--before)" stroke="var(--surface)" stroke-width="2"/>
+<circle cx="488" cy="224" r="5" fill="var(--after)" stroke="var(--surface)" stroke-width="2"/>
+<text x="498" y="228" class="value">17/25 in both</text>
+</svg>

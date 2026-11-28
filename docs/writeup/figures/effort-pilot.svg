@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="viz" width="720" height="250" viewBox="0 0 720 250" role="img" aria-labelledby="t d">
+<title id="t">Effort in the pilot: cost and wall-clock</title>
+<desc id="d">The pilot ran the same 44 cases at three efforts, all decided correctly. low: $1.94, median case 11.9 s; medium: $2.27, median case 12.1 s; high: $2.62, median case 13.8 s. Medium was kept.</desc>
+<style>
+  .viz { --surface:#ffffff; --ink:#191919; --ink-2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+         --s1:#257de0; --s2:#f47230; --before:#84b9f3; --after:#1b64be; --mute:#c2c2c2; }
+  @media (prefers-color-scheme: dark) {
+    .viz { --surface:#191919; --ink:#efefef; --ink-2:#9c9c9c; --grid:#303030; --axis:#474747;
+           --s1:#338ced; --s2:#e76624; --before:#1757ac; --after:#6aabf1; --mute:#474747; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+  .title { font-size: 15px; font-weight: 600; }
+  .sub, .tick, .note { font-size: 12px; fill: var(--ink-2); }
+  .label { font-size: 12px; }
+  .value { font-size: 12px; font-weight: 600; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1; }
+</style>
+<rect width="720" height="250" rx="8" fill="var(--surface)"/>
+<text x="24" y="32" class="title">Effort in the pilot: cost and wall-clock</text>
+<text x="24" y="52" class="sub">The same 44 cases at three efforts, 44/44 correct at each; medium kept (highlighted)</text>
+<text x="24" y="88" class="label">Cost of the 44 cases</text>
+<line x1="88" y1="100" x2="88" y2="220" class="axis"/>
+<text x="80" y="124" class="tick" text-anchor="end">low</text>
+<path d="M88 110H232.2Q236.2 110 236.2 114V126Q236.2 130 232.2 130H88Z" fill="var(--mute)"/>
+<text x="242.2" y="124" class="value">$1.94</text>
+<text x="80" y="164" class="tick" text-anchor="end">medium</text>
+<path d="M88 150H257.3Q261.3 150 261.3 154V166Q261.3 170 257.3 170H88Z" fill="var(--s1)"/>
+<text x="267.3" y="164" class="value">$2.27</text>
+<text x="80" y="204" class="tick" text-anchor="end">high</text>
+<path d="M88 190H284Q288 190 288 194V206Q288 210 284 210H88Z" fill="var(--mute)"/>
+<text x="294" y="204" class="value">$2.62</text>
+<text x="376" y="88" class="label">Median wall-clock per case</text>
+<line x1="440" y1="100" x2="440" y2="220" class="axis"/>
+<text x="432" y="124" class="tick" text-anchor="end">low</text>
+<path d="M440 110H608Q612 110 612 114V126Q612 130 608 130H440Z" fill="var(--mute)"/>
+<text x="618" y="124" class="value">11.9 s</text>
+<text x="432" y="164" class="tick" text-anchor="end">medium</text>
+<path d="M440 150H611.7Q615.7 150 615.7 154V166Q615.7 170 611.7 170H440Z" fill="var(--s1)"/>
+<text x="621.7" y="164" class="value">12.1 s</text>
+<text x="432" y="204" class="tick" text-anchor="end">high</text>
+<path d="M440 190H636Q640 190 640 194V206Q640 210 636 210H440Z" fill="var(--mute)"/>
+<text x="646" y="204" class="value">13.8 s</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="viz" width="720" height="312" viewBox="0 0 720 312" role="img" aria-labelledby="t d">
+<title id="t">Load test: p99 end to end by replicas and offered rate</title>
+<desc id="d">The 99th percentile from disputes.opened to disputes.decided, replay adapter, one laptop. 1 replica(s) at 5/s offered: 0.33 s, 5.0/s decided; 1 replica(s) at 20/s offered: 4.12 s, 12.6/s decided; 3 replica(s) at 20/s offered: 0.77 s, 19.92/s decided; 3 replica(s) at 30/s offered: 1.49 s, 27.51/s decided.</desc>
+<style>
+  .viz { --surface:#ffffff; --ink:#191919; --ink-2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+         --s1:#257de0; --s2:#f47230; --before:#84b9f3; --after:#1b64be; --mute:#c2c2c2; }
+  @media (prefers-color-scheme: dark) {
+    .viz { --surface:#191919; --ink:#efefef; --ink-2:#9c9c9c; --grid:#303030; --axis:#474747;
+           --s1:#338ced; --s2:#e76624; --before:#1757ac; --after:#6aabf1; --mute:#474747; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+  .title { font-size: 15px; font-weight: 600; }
+  .sub, .tick, .note { font-size: 12px; fill: var(--ink-2); }
+  .label { font-size: 12px; }
+  .value { font-size: 12px; font-weight: 600; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1; }
+</style>
+<rect width="720" height="312" rx="8" fill="var(--surface)"/>
+<text x="24" y="32" class="title">Load test: p99 end to end by replicas and offered rate</text>
+<text x="24" y="52" class="sub">Replay adapter on one laptop: the pipeline&#x27;s latency, not the model&#x27;s</text>
+<rect x="24" y="71" width="10" height="10" rx="2" fill="var(--s1)"/>
+<text x="40" y="80" class="label">1 replica</text>
+<rect x="111" y="71" width="10" height="10" rx="2" fill="var(--s2)"/>
+<text x="127" y="80" class="label">3 replicas</text>
+<line x1="250" y1="100" x2="250" y2="276" class="axis"/>
+<text x="250" y="292" class="tick" text-anchor="middle">0 s</text>
+<line x1="324" y1="100" x2="324" y2="276" class="grid"/>
+<text x="324" y="292" class="tick" text-anchor="middle">1 s</text>
+<line x1="398" y1="100" x2="398" y2="276" class="grid"/>
+<text x="398" y="292" class="tick" text-anchor="middle">2 s</text>
+<line x1="472" y1="100" x2="472" y2="276" class="grid"/>
+<text x="472" y="292" class="tick" text-anchor="middle">3 s</text>
+<line x1="546" y1="100" x2="546" y2="276" class="grid"/>
+<text x="546" y="292" class="tick" text-anchor="middle">4 s</text>
+<line x1="620" y1="100" x2="620" y2="276" class="grid"/>
+<text x="620" y="292" class="tick" text-anchor="middle">5 s</text>
+<text x="24" y="120" class="label">1 replica, 5/s offered</text>
+<text x="24" y="135" class="note">5.0/s decided</text>
+<path d="M250 110H270.5Q274.5 110 274.5 114V126Q274.5 130 270.5 130H250Z" fill="var(--s1)"/>
+<text x="280.5" y="125" class="value">0.33 s</text>
+<text x="24" y="164" class="label">1 replica, 20/s offered</text>
+<text x="24" y="179" class="note">12.6/s decided</text>
+<path d="M250 154H550.6Q554.6 154 554.6 158V170Q554.6 174 550.6 174H250Z" fill="var(--s1)"/>
+<text x="560.6" y="169" class="value">4.12 s</text>
+<text x="24" y="208" class="label">3 replicas, 20/s offered</text>
+<text x="24" y="223" class="note">19.92/s decided</text>
+<path d="M250 198H303.1Q307.1 198 307.1 202V214Q307.1 218 303.1 218H250Z" fill="var(--s2)"/>
+<text x="313.1" y="213" class="value">0.77 s</text>
+<text x="24" y="252" class="label">3 replicas, 30/s offered</text>
+<text x="24" y="267" class="note">27.51/s decided</text>
+<path d="M250 242H356.5Q360.5 242 360.5 246V258Q360.5 262 356.5 262H250Z" fill="var(--s2)"/>
+<text x="366.5" y="257" class="value">1.49 s</text>
+</svg>
