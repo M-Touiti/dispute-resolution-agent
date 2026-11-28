@@ -179,6 +179,8 @@ def load_data(repo: Path = REPO) -> list[dict[str, Any]]:
                 "p99_ms": d["e2e_ms"]["p99"],
             }
         )
+    if not rows:
+        raise FileNotFoundError("no performance/results/replicas-*.json: the load figure needs the committed load runs")
     return sorted(rows, key=lambda r: (r["replicas"], r["offered_per_second"]))
 
 

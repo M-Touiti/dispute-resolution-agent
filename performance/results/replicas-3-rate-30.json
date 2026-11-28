@@ -1,0 +1,58 @@
+{
+  "sent": 1658,
+  "decided": 1658,
+  "not_decided": 0,
+  "rejected_all_in_flight": 143,
+  "states": {
+    "DECIDED": 1328,
+    "ESCALATED": 330
+  },
+  "cases_per_second": 27.51,
+  "e2e_ms": {
+    "p50": 836.9,
+    "p95": 1315.7,
+    "p99": 1493.6,
+    "max": 1752.6
+  },
+  "in_flight_now": 0,
+  "outbox": {
+    "events": 2986,
+    "lag_p99_ms": 192.3,
+    "lag_max_ms": 202.7,
+    "unsent_now": 0
+  },
+  "db_connections": {
+    "sample_every_ms": 100,
+    "open_max_by_role": {
+      "actions_service": 5,
+      "disputes": 1,
+      "investigator": 15,
+      "ledger_reader": 5,
+      "policy_service": 5
+    },
+    "active_max_by_role": {
+      "actions_service": 0,
+      "disputes": 1,
+      "investigator": 4,
+      "ledger_reader": 2,
+      "policy_service": 1
+    }
+  },
+  "consumer_lag": {
+    "sample_every_ms": 500,
+    "max": 27,
+    "at_end": 4
+  },
+  "prometheus": {
+    "investigator_pool_size": 15.0,
+    "outbox_unsent_max": 33.0
+  },
+  "run": {
+    "replicas": 3,
+    "replicas_running_at_end": 3,
+    "offered_per_second": 30,
+    "duration": "60s",
+    "k6_exit": 0,
+    "adapter": "replay"
+  }
+}

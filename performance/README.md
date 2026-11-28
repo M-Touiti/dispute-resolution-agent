@@ -34,7 +34,8 @@ replica), `disputes.opened` with 3 partitions.
 | ledger / policy / actions connections, most active | 1 / 1 / 0 | 1 / 1 / 0 | 2 / 1 / 0 | 2 / 1 / 0 |
 | outcomes | 241 DECIDED, 60 ESCALATED | 635 / 147 | 961 / 240 | 1328 / 330 |
 
-Each run's full summary is written to `results/` (git-ignored); the table copies those four.
+Each run's full summary is written to `results/`; the four the table copies are committed (the write-up's load figure
+reads them), and every other file there is git-ignored.
 
 **Before and after.** At 20 disputes a second, one replica saturates at about 12.6 cases a second. The backlog then
 fills the 30 disputes the test can send, so p99 reaches 4.1 s and 419 arrivals are turned away. Three replicas carry
@@ -144,7 +145,7 @@ the stack with `docker compose down -v`.
 | `run.sh` | one load run, as above |
 | `faults.sh` | one failure-injection run |
 | `compose.replicas.yml` | the override for several replicas |
-| `results/` | run summaries, git-ignored |
+| `results/` | run summaries: the four `replicas-*.json` above committed, the rest git-ignored |
 
 ### Failure injection
 

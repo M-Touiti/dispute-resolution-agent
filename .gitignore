@@ -39,8 +39,13 @@ data/generated/
 # Models downloaded by policy-mcp
 mcp-servers/policy-mcp/.model-cache/
 
-# k6 and eval outputs that are not committed on purpose
-performance/results/
+# k6 and eval outputs that are not committed on purpose, except the four load runs performance/README.md reports
+# and the write-up's load figure reads (task 4.6)
+performance/results/*
+!performance/results/replicas-1-rate-5.json
+!performance/results/replicas-1-rate-20.json
+!performance/results/replicas-3-rate-20.json
+!performance/results/replicas-3-rate-30.json
 evals/out/
 
 # Private planning document
