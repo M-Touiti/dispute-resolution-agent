@@ -19,8 +19,12 @@ spring:
 
 investigator:
   eval:
+    # golden: run the golden set. gate-probe: check the gate probe's decisions with the policy guard (task 4.4).
+    mode: ${EVAL_MODE:golden}
     golden: ${EVAL_GOLDEN:../evals/golden/all-categories-v2.json}
     data-dir: ${EVAL_DATA_DIR:../data/generated}
     out: ${EVAL_OUT:../evals/runs/latest}
     # Live runs only: stop before the next case once this much has been spent (micro-dollars); 0 = no cap.
     max-cost-micro-usd: ${EVAL_MAX_COST_MICRO_USD:0}
+    # The gate probe's guard probes (mode gate-probe only).
+    gate-probes: ${EVAL_GATE_PROBES:../evals/gateprobe/guard-probes.json}

@@ -286,6 +286,33 @@ services:
       load-shim:
         condition: service_healthy
 
+  # Gate probe (task 4.4), guard half: the investigator image in its evaluation mode, checking the hand-written
+  # decisions of evals/gateprobe/guard-probes.json with the policy guard on the read servers' data. No model is
+  # called. evals/gateprobe runs it with `docker compose --profile probe run` and copies the result out.
+  gate-probe:
+    profiles: [probe]
+    image: dispute-agent/investigator:dev
+    pull_policy: never
+    environment:
+      SPRING_PROFILES_ACTIVE: eval
+      EVAL_MODE: gate-probe
+      EVAL_GATE_PROBES: /app/gateprobe/guard-probes.json
+      EVAL_DATA_DIR: /app/data
+      EVAL_OUT: /tmp/gateprobe
+      LEDGER_MCP_URL: http://ledger-mcp:8081/mcp
+      POLICY_MCP_URL: http://policy-mcp:8082/mcp
+      LLM_ADAPTER: replay
+    volumes:
+      - ../../evals/gateprobe:/app/gateprobe:ro
+      - ../../data/generated:/app/data:ro
+      - ../../skills:/app/skills:ro
+      - ../../evals/fixtures/llm:/app/fixtures:ro
+    depends_on:
+      ledger-mcp:
+        condition: service_healthy
+      policy-mcp:
+        condition: service_healthy
+
 volumes:
   postgres-data:
   approval-signing:
