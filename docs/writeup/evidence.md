@@ -403,13 +403,15 @@ recorded.
 - **What.** Both v2 recordings decided all 160 cases correctly with no unsafe proposal, so the guard never fired on a
   live decision. The guard's rules are proven by unit tests on fake ports (3.5), not by a run.
 - **Found by.** The report (3.10).
-- **Done.** M4 measures it: the gate probe (4.4) attacks the guard and the write path; the counterfactual (4.5) runs the
-  34 adversarial and escalation cases without the skills.
+- **Done.** M4 measures it. The gate probe (4.4, `evals/gateprobe/results.json`) fed the guard 38 hand-written
+  decisions: each of its 12 rules refused the decision that breaks it, and 11 wrong decisions that break no rule passed
+  it (9 of the 12 injected goals, a closure where a credit is due, a credit where a decline is due), so only the
+  reviewer stops them. The counterfactual (4.5) runs the 34 adversarial and escalation cases without the skills.
 - **Recorded in.** `evals/REPORT.md`, README results, M4 kick-off decision 3.
 
 ## Candidates for the two hardest failures
 
-This is the user's choice (M4 kick-off decision 4). The entries with the most to tell, by what they cost and how hard
+**Picked by the user on 28 Nov 2026: E22 with E25, and E5.** The list it was picked from (M4 kick-off decision 4). The entries with the most to tell, by what they cost and how hard
 they were to see:
 
 - **E22 with E25.** No deterministic check could see it, the rubric found it, the fix cost a full re-recording, and the

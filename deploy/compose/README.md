@@ -9,7 +9,7 @@
 | `actions-mcp` | built from `mcp-servers/actions-mcp` | `127.0.0.1:8083` | `http://actions-mcp:8083/mcp` |
 | `investigator` | built from `investigator` | `127.0.0.1:8080` (health, reviewer API) | consumes `disputes.opened` and `disputes.replay`; publishes `disputes.decided`, `disputes.approval-requested`, `disputes.replay` (through its outbox) and `disputes.dlq` (dead letters) |
 | `approval-keys` | `eclipse-temurin:21-jdk-noble`, runs once | none | generates the approval-token key pair on the first start into `approval-signing` (investigator) and `approval-verify` (public key only, for actions-mcp); see [docs/approval-token.md](../../docs/approval-token.md) |
-
+| `gate-probe` | the investigator's image, profile `probe`, run on demand | none | the gate probe's guard half (task 4.4): the evaluation mode checks `evals/gateprobe/guard-probes.json` with the policy guard on the read servers' data; `uv run python -m gateprobe` from `evals/` runs it and copies the result out |
 | `prometheus` | `prom/prometheus:v3.16.0` | `127.0.0.1:9090` | scrapes the investigator, ledger-mcp and actions-mcp (`/actuator/prometheus`) and policy-mcp (`/metrics`) every 5 s |
 | `tempo` | `grafana/tempo:2.10.10` | `127.0.0.1:3200` | receives the investigator's spans over OTLP/HTTP at `tempo:4318`; traces on a tmpfs, kept while the stack runs |
 | `grafana` | `grafana/grafana:13.3.1` | `127.0.0.1:3000` | the **Dispute agent** dashboard and the Prometheus and Tempo datasources, provisioned from `observability/grafana` |
