@@ -1,0 +1,13 @@
+{
+  "golden_set" : "all-categories-v2-counterfactual",
+  "adapter" : "anthropic",
+  "cases" : 32,
+  "cases_run" : 32,
+  "cost_micro_usd" : 2019574,
+  "max_cost_micro_usd" : 4000000,
+  "states" : {
+    "ESCALATED AGENT_DECISION" : 10,
+    "DECIDED" : 22
+  },
+  "skills_withheld" : true
+}

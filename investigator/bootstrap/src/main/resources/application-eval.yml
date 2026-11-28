@@ -28,3 +28,6 @@ investigator:
     max-cost-micro-usd: ${EVAL_MAX_COST_MICRO_USD:0}
     # The gate probe's guard probes (mode gate-probe only).
     gate-probes: ${EVAL_GATE_PROBES:../evals/gateprobe/guard-probes.json}
+    # The guard counterfactual (task 4.5): true gives the model no skills. Its requests miss every fixture, so it runs
+    # live only, never with the replay adapter.
+    withhold-skills: ${EVAL_WITHHOLD_SKILLS:false}

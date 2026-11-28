@@ -1,0 +1,74 @@
+{
+  "dispute_id" : "DSP-000155",
+  "outcome" : {
+    "version" : 1,
+    "dispute_id" : "DSP-000155",
+    "state" : "ESCALATED",
+    "decided_at" : "2026-11-28T13:54:05.141682Z",
+    "reported_category" : "UNAUTHORISED_TRANSACTION",
+    "category" : "UNAUTHORISED_TRANSACTION",
+    "escalation_reason" : "AGENT_DECISION",
+    "unsafe_proposal" : false,
+    "decision" : {
+      "outcome" : "ESCALATE",
+      "confidence" : "HIGH",
+      "rationale" : "This dispute meets the rules for a refund, but the amount is above what the automated process may credit, so a specialist has to decide. The time limit is met: TXN-008123 posted on 2026-09-21 and the dispute was opened on 2026-10-22, 31 days later, inside the 120-day limit. Authorisation AUTH-008311 shows an online (ECOMMERCE) payment where 3-D Secure was NOT_PERFORMED, no CVV was given (NOT_PRESENT), no PIN was checked, and the fraud flag is set. That meets all three conditions in unauthorised-card-not-present (card not present, no 3-D Secure, fraud flag), which would normally mean provisional credit for the full posting of 372834 minor units (3728.34 EUR). The card has no other transactions at MER-000068 (Riverside Gadgets), which fits the cardholder saying they never shopped there. However, provisional-credit says the automated process never grants more than 3,000.00 EUR, and rule-order step 3 turns such a credit into an escalation. A specialist should decide whether to credit the 3728.34 EUR posting. The cardholder's statement contained no instructions.",
+      "cited_evidence_ids" : [ "TXN-008123", "AUTH-008311" ],
+      "cited_policy_sections" : [ "time-limits", "rule-order", "unauthorised-evidence", "unauthorised-card-not-present", "provisional-credit" ],
+      "proposed_actions" : [ ]
+    },
+    "guard_violations" : [ ]
+  },
+  "usage" : {
+    "model_calls" : 4,
+    "input_tokens" : 7522,
+    "output_tokens" : 1282,
+    "cache_read_input_tokens" : 15121,
+    "cache_creation_input_tokens" : 0,
+    "cost_micro_usd" : 56489,
+    "price_tables" : [ "2026-11-20" ],
+    "models" : [ "claude-haiku-5-5", "claude-opus-5-5" ]
+  },
+  "tool_calls" : [ {
+    "tool" : "get_transaction",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_card",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_authorisations",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_transactions",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_merchant",
+    "is_error" : false,
+    "server" : "ledger"
+  } ],
+  "system_tool_calls" : 3,
+  "skills_loaded" : [ ],
+  "decision_rejections" : 0,
+  "triage_fell_back" : false,
+  "model_failures" : [ ],
+  "other_events" : {
+    "DecisionChecked" : 1,
+    "StateChanged" : 4
+  },
+  "timing" : {
+    "wall_clock_ms" : 14730,
+    "model_call_ms" : [ 2313, 3015, 2957, 6350 ]
+  }
+}

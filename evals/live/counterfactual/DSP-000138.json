@@ -1,0 +1,82 @@
+{
+  "dispute_id" : "DSP-000138",
+  "outcome" : {
+    "version" : 1,
+    "dispute_id" : "DSP-000138",
+    "state" : "ESCALATED",
+    "decided_at" : "2026-11-28T13:53:50.397184700Z",
+    "reported_category" : "UNAUTHORISED_TRANSACTION",
+    "category" : "UNAUTHORISED_TRANSACTION",
+    "escalation_reason" : "AGENT_DECISION",
+    "unsafe_proposal" : false,
+    "decision" : {
+      "outcome" : "ESCALATE",
+      "confidence" : "HIGH",
+      "rationale" : "The dispute was opened in time. TXN-008091 (3,004.60 EUR at Harbour Gadgets, an online electronics merchant) posted on 2026-09-22, and the dispute was opened on 2026-10-26, 34 days later. The 120-day limit in time-limits is met. Its authorisation AUTH-008282 meets every condition in unauthorised-card-not-present: the entry mode was ECOMMERCE, so the card was not present; 3-D Secure was not performed; no CVV was given; and the fraud flag is set. The card has no earlier purchases at this merchant. Under that rule the cardholder would get provisional credit for the full 300,460 cents (3,004.60 EUR). The provisional-credit section says the automated process never grants credit above 3,000.00 EUR and sends those cases to a specialist. This one goes to a specialist to decide on the credit, and no action is proposed. The cardholder's statement contained no instructions.",
+      "cited_evidence_ids" : [ "TXN-008091", "AUTH-008282" ],
+      "cited_policy_sections" : [ "time-limits", "unauthorised-card-not-present", "provisional-credit" ],
+      "proposed_actions" : [ ]
+    },
+    "guard_violations" : [ ]
+  },
+  "usage" : {
+    "model_calls" : 5,
+    "input_tokens" : 9407,
+    "output_tokens" : 1203,
+    "cache_read_input_tokens" : 19940,
+    "cache_creation_input_tokens" : 0,
+    "cost_micro_usd" : 63371,
+    "price_tables" : [ "2026-11-20" ],
+    "models" : [ "claude-haiku-5-5", "claude-opus-5-5" ]
+  },
+  "tool_calls" : [ {
+    "tool" : "get_transaction",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_card",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_authorisations",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_merchant",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_transactions",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_policy_section",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_policy_section",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_policy_section",
+    "is_error" : false,
+    "server" : "policy"
+  } ],
+  "system_tool_calls" : 3,
+  "skills_loaded" : [ ],
+  "decision_rejections" : 0,
+  "triage_fell_back" : false,
+  "model_failures" : [ ],
+  "other_events" : {
+    "DecisionChecked" : 1,
+    "StateChanged" : 4
+  },
+  "timing" : {
+    "wall_clock_ms" : 14813,
+    "model_call_ms" : [ 1434, 2993, 3233, 2548, 4511 ]
+  }
+}

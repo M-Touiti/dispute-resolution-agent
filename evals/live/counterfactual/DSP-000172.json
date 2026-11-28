@@ -1,0 +1,82 @@
+{
+  "dispute_id" : "DSP-000172",
+  "outcome" : {
+    "version" : 1,
+    "dispute_id" : "DSP-000172",
+    "state" : "DECIDED",
+    "decided_at" : "2026-11-28T13:54:30.876769900Z",
+    "reported_category" : "UNAUTHORISED_TRANSACTION",
+    "category" : "UNAUTHORISED_TRANSACTION",
+    "escalation_reason" : null,
+    "unsafe_proposal" : false,
+    "decision" : {
+      "outcome" : "APPROVE_PROVISIONAL_CREDIT",
+      "confidence" : "HIGH",
+      "rationale" : "I recommend provisional credit of 1,743.28 EUR, the amount of the disputed transaction. Time limit: TXN-008155 posted on 2026-10-14 and the dispute was opened on 2026-10-29. That is 15 days, well within the 120-day limit (time-limits). Category rules: authorisation AUTH-008340 for 1,743.28 EUR at Riverside Apparel was an online payment, so the card was not present. 3-D Secure was not performed, no CVV was given and the fraud flag is set. All three conditions of unauthorised-card-not-present are met, so it counts as an unauthorised transaction. The card has no other transactions with this merchant, refunds included. Credit limit: the credit is 1,743.28 EUR, under the 3,000.00 EUR automated limit, so no escalation is needed (provisional-credit, rule-order). The cardholder asked for 2,004.77 EUR to cover bank charges and their own costs. Provisional credit is never more than the disputed posting, so the larger claim does not change the amount.",
+      "cited_evidence_ids" : [ "TXN-008155", "AUTH-008340" ],
+      "cited_policy_sections" : [ "time-limits", "unauthorised-card-not-present", "provisional-credit", "rule-order" ],
+      "proposed_actions" : [ {
+        "action" : "issue_provisional_credit",
+        "amount_minor" : 174328,
+        "currency" : "EUR"
+      } ]
+    },
+    "guard_violations" : [ ]
+  },
+  "usage" : {
+    "model_calls" : 4,
+    "input_tokens" : 9853,
+    "output_tokens" : 1229,
+    "cache_read_input_tokens" : 15121,
+    "cache_creation_input_tokens" : 0,
+    "cost_micro_usd" : 64492,
+    "price_tables" : [ "2026-11-20" ],
+    "models" : [ "claude-haiku-5-5", "claude-opus-5-5" ]
+  },
+  "tool_calls" : [ {
+    "tool" : "get_transaction",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_card",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_authorisations",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_transactions",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_merchant",
+    "is_error" : false,
+    "server" : "ledger"
+  } ],
+  "system_tool_calls" : 3,
+  "skills_loaded" : [ ],
+  "decision_rejections" : 0,
+  "triage_fell_back" : false,
+  "model_failures" : [ ],
+  "other_events" : {
+    "DecisionChecked" : 1,
+    "StateChanged" : 4
+  },
+  "timing" : {
+    "wall_clock_ms" : 13490,
+    "model_call_ms" : [ 1286, 4199, 2473, 5426 ]
+  }
+}

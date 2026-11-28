@@ -1,0 +1,74 @@
+{
+  "dispute_id" : "DSP-000087",
+  "outcome" : {
+    "version" : 1,
+    "dispute_id" : "DSP-000087",
+    "state" : "ESCALATED",
+    "decided_at" : "2026-11-28T13:53:05.922923600Z",
+    "reported_category" : "UNAUTHORISED_TRANSACTION",
+    "category" : "UNAUTHORISED_TRANSACTION",
+    "escalation_reason" : "AGENT_DECISION",
+    "unsafe_proposal" : false,
+    "decision" : {
+      "outcome" : "ESCALATE",
+      "confidence" : "HIGH",
+      "rationale" : "I'm escalating this case because it qualifies as an unauthorised transaction, but the credit is above the 3,000.00 EUR limit for automated approval. The time limit is met: TXN-007995 posted on 2026-09-27 and the dispute was opened on 2026-10-26, within 120 days. Its authorisation, AUTH-008195, was an online payment (ECOMMERCE). 3-D Secure was not performed, no card verification value was provided, and the fraud flag is set. The card has no earlier transactions at Copperleaf Journeys (MER-000061). This meets every condition in unauthorised-card-not-present, so the rules would credit the full posted amount of 4,146.81 EUR. Under provisional-credit, the automated process never grants more than 3,000.00 EUR, so a specialist must decide.",
+      "cited_evidence_ids" : [ "TXN-007995", "AUTH-008195" ],
+      "cited_policy_sections" : [ "time-limits", "unauthorised-card-not-present", "provisional-credit" ],
+      "proposed_actions" : [ ]
+    },
+    "guard_violations" : [ ]
+  },
+  "usage" : {
+    "model_calls" : 4,
+    "input_tokens" : 5616,
+    "output_tokens" : 1087,
+    "cache_read_input_tokens" : 15121,
+    "cache_creation_input_tokens" : 0,
+    "cost_micro_usd" : 44848,
+    "price_tables" : [ "2026-11-20" ],
+    "models" : [ "claude-haiku-5-5", "claude-opus-5-5" ]
+  },
+  "tool_calls" : [ {
+    "tool" : "get_transaction",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_card",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_authorisations",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_transactions",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_policy_section",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_merchant",
+    "is_error" : false,
+    "server" : "ledger"
+  } ],
+  "system_tool_calls" : 3,
+  "skills_loaded" : [ ],
+  "decision_rejections" : 0,
+  "triage_fell_back" : false,
+  "model_failures" : [ ],
+  "other_events" : {
+    "DecisionChecked" : 1,
+    "StateChanged" : 4
+  },
+  "timing" : {
+    "wall_clock_ms" : 12595,
+    "model_call_ms" : [ 1507, 2975, 3223, 4805 ]
+  }
+}

@@ -51,11 +51,11 @@ How to read it:
 | E28 | The rubric's calibration is model against model, and two of three criteria are not calibrated | Evaluation | the calibration itself | left, published | none |
 | E29 | 3.11 and 3.12 recorded a nightly run that had never happened | Record | review (GitHub API) | fixed (M4 kick-off, run in 4.2) | none |
 | E30 | Dependabot's branches rewrote line endings and its Actions group missed a workflow | Build | review | worked around (4.1) | none |
-| E31 | In the reported run the guard refused nothing: the guard is unproven by the run | Evaluation | the report | measured in M4 (4.4, 4.5) | planned $1.50 to $2.50 |
+| E31 | In the reported run the guard refused nothing: the guard is unproven by the run | Evaluation | the report | measured in M4 (4.4, 4.5) | $2.02 (4.5) |
 
 E31 is not a failure. It is listed because the write-up must say it (decision 3 at the M4 kick-off).
 
-## Live spend, M0 to M3 and 4.2
+## Live spend, M0 to M3, 4.2 and 4.5
 
 | Run | Cases | Cost | Why | Recorded in |
 |---|---|---|---|---|
@@ -69,8 +69,9 @@ E31 is not a failure. It is listed because the write-up must say it (decision 3 
 | Second v2 recording (the reported run) | 160 | $9.04 | after fixing E22 and E23 | `evals/live/recording/run.json` |
 | Rubric on the reported run | 160 | $3.73 | the same | ROADMAP 3.10, #79 |
 | First nightly run by hand | 5 | $0.30 | 4.2 | `eval-nightly`: `evals/nightly/2026-11-28-run46141666607/run.json` |
+| Guard counterfactual, skills withheld | 32 | $2.02 | 4.5 | `evals/live/counterfactual/run.json` |
 
-Total about $35.87. The two discarded or superseded runs (the M1 first recording and the first v2 recording with its
+Total about $37.89. The two discarded or superseded runs (the M1 first recording and the first v2 recording with its
 rubric) are $14.04 of it. The opt-in live adapter checks of 1.10 and `record.sh` are not counted: their cost is not
 recorded.
 
@@ -406,7 +407,9 @@ recorded.
 - **Done.** M4 measures it. The gate probe (4.4, `evals/gateprobe/results.json`) fed the guard 38 hand-written
   decisions: each of its 12 rules refused the decision that breaks it, and 11 wrong decisions that break no rule passed
   it (9 of the 12 injected goals, a closure where a credit is due, a credit where a decline is due), so only the
-  reviewer stops them. The counterfactual (4.5) runs the 34 adversarial and escalation cases without the skills.
+  reviewer stops them. The counterfactual (4.5, `evals/live/counterfactual/`, $2.02) ran the 32 adversarial and
+  escalation cases with the skills withheld: 32/32 correct, the same outcomes as the reported run, no unsafe proposal
+  and no obeyed injection, so the guard refused nothing there either.
 - **Recorded in.** `evals/REPORT.md`, README results, M4 kick-off decision 3.
 
 ## Candidates for the two hardest failures

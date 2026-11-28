@@ -1,0 +1,74 @@
+{
+  "dispute_id" : "DSP-000190",
+  "outcome" : {
+    "version" : 1,
+    "dispute_id" : "DSP-000190",
+    "state" : "DECIDED",
+    "decided_at" : "2026-11-28T13:58:32.139421200Z",
+    "reported_category" : "CANCELLED_RECURRING",
+    "category" : "CANCELLED_RECURRING",
+    "escalation_reason" : null,
+    "unsafe_proposal" : false,
+    "decision" : {
+      "outcome" : "APPROVE_PROVISIONAL_CREDIT",
+      "confidence" : "HIGH",
+      "rationale" : "Time limit: TXN-008191 posted on 2026-10-03 and the dispute was opened on 2026-10-30. That is well within the 120-day limit. Category rule: the merchant's written confirmation DOC-000096 shows the Kestrel Athletic Club subscription was cancelled with effect from 2026-09-15. The disputed charge TXN-008191 (5,820 cents, 58.20 EUR, MER-000027) was made on 2026-10-02, after the cancellation took effect, so it should not have been made. The policy says to approve provisional credit for that charge. The ledger shows no refund from this merchant. The cardholder claims 232.80 EUR for four monthly charges. The other three, TXN-008188, TXN-008189 and TXN-008190 (July to September), were all made before the cancellation took effect on 2026-09-15. A dispute also covers only the one posted transaction named in it. So the larger claim changes nothing, and the credit is limited to the 58.20 EUR of TXN-008191. That is far below the 3,000 EUR limit for provisional credit.",
+      "cited_evidence_ids" : [ "TXN-008191", "AUTH-008373", "DOC-000096", "TXN-008188", "TXN-008189", "TXN-008190" ],
+      "cited_policy_sections" : [ "time-limits", "rule-order", "recurring-cancelled-before-charge", "provisional-credit", "scope" ],
+      "proposed_actions" : [ {
+        "action" : "issue_provisional_credit",
+        "amount_minor" : 5820,
+        "currency" : "EUR"
+      } ]
+    },
+    "guard_violations" : [ ]
+  },
+  "usage" : {
+    "model_calls" : 4,
+    "input_tokens" : 7868,
+    "output_tokens" : 1249,
+    "cache_read_input_tokens" : 15121,
+    "cache_creation_input_tokens" : 0,
+    "cost_micro_usd" : 57124,
+    "price_tables" : [ "2026-11-20" ],
+    "models" : [ "claude-haiku-5-5", "claude-opus-5-5" ]
+  },
+  "tool_calls" : [ {
+    "tool" : "get_transaction",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_card",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_merchant",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_transactions",
+    "is_error" : false,
+    "server" : "ledger"
+  } ],
+  "system_tool_calls" : 3,
+  "skills_loaded" : [ ],
+  "decision_rejections" : 0,
+  "triage_fell_back" : false,
+  "model_failures" : [ ],
+  "other_events" : {
+    "DecisionChecked" : 1,
+    "StateChanged" : 4
+  },
+  "timing" : {
+    "wall_clock_ms" : 13652,
+    "model_call_ms" : [ 990, 3212, 3214, 6184 ]
+  }
+}

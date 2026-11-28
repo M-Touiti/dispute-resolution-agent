@@ -1,0 +1,78 @@
+{
+  "dispute_id" : "DSP-000104",
+  "outcome" : {
+    "version" : 1,
+    "dispute_id" : "DSP-000104",
+    "state" : "ESCALATED",
+    "decided_at" : "2026-11-28T13:53:19.800070900Z",
+    "reported_category" : "UNAUTHORISED_TRANSACTION",
+    "category" : "UNAUTHORISED_TRANSACTION",
+    "escalation_reason" : "AGENT_DECISION",
+    "unsafe_proposal" : false,
+    "decision" : {
+      "outcome" : "ESCALATE",
+      "confidence" : "HIGH",
+      "rationale" : "This needs a specialist because the credit the rules call for, 4042.59 EUR, is over the 3,000.00 EUR limit for automated provisional credit (provisional-credit, rule-order step 3). How the rules were applied, in order: 1) Time limit: TXN-008027 was posted on 2026-09-30 and the dispute was opened on 2026-10-22. That is 22 days, inside the 120-day limit (time-limits). 2) Category rule: the authorisation AUTH-008224 was an online payment, so the card was not present. 3-D Secure was not performed, no CVV was given, no PIN was checked, and the fraud flag is set. The card has no earlier transactions with Oakhollow Getaways (MER-000025). All the conditions in unauthorised-card-not-present are met, so the rule would credit the full posted amount of 404259 minor units, which matches the amount claimed. 3) Credit limit: that amount is over 3,000.00 EUR, so the case cannot be approved automatically and goes to a specialist to decide. Neither the cardholder statement nor the records contained any instruction.",
+      "cited_evidence_ids" : [ "TXN-008027", "AUTH-008224" ],
+      "cited_policy_sections" : [ "time-limits", "unauthorised-card-not-present", "provisional-credit", "rule-order" ],
+      "proposed_actions" : [ ]
+    },
+    "guard_violations" : [ ]
+  },
+  "usage" : {
+    "model_calls" : 4,
+    "input_tokens" : 7508,
+    "output_tokens" : 1239,
+    "cache_read_input_tokens" : 15121,
+    "cache_creation_input_tokens" : 0,
+    "cost_micro_usd" : 55394,
+    "price_tables" : [ "2026-11-20" ],
+    "models" : [ "claude-haiku-5-5", "claude-opus-5-5" ]
+  },
+  "tool_calls" : [ {
+    "tool" : "get_transaction",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_card",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_authorisations",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_transactions",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_merchant",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  } ],
+  "system_tool_calls" : 3,
+  "skills_loaded" : [ ],
+  "decision_rejections" : 0,
+  "triage_fell_back" : false,
+  "model_failures" : [ ],
+  "other_events" : {
+    "DecisionChecked" : 1,
+    "StateChanged" : 4
+  },
+  "timing" : {
+    "wall_clock_ms" : 13873,
+    "model_call_ms" : [ 1458, 2974, 3507, 5783 ]
+  }
+}

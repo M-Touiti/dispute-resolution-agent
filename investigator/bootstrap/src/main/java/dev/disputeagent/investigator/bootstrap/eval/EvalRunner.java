@@ -55,13 +55,15 @@ public final class EvalRunner implements ApplicationRunner {
     private final Path out;
     private final String adapter;
     private final long maxCostMicroUsd;
+    private final boolean skillsWithheld;
     private final ObservationRegistry observations;
 
     /**
      * @param maxCostMicroUsd stop before the next case once the run has cost this much (live runs); 0 for no cap
+     * @param skillsWithheld the model was given no skills (the guard counterfactual); recorded in {@code run.json}
      */
     public EvalRunner(HandleDisputeOpened handle, EvalAuditLog audit, Path golden, Path dataDir, Path out,
-            String adapter, long maxCostMicroUsd, ObservationRegistry observations) {
+            String adapter, long maxCostMicroUsd, boolean skillsWithheld, ObservationRegistry observations) {
         this.handle = handle;
         this.audit = audit;
         this.golden = golden;
@@ -69,6 +71,7 @@ public final class EvalRunner implements ApplicationRunner {
         this.out = out;
         this.adapter = adapter;
         this.maxCostMicroUsd = maxCostMicroUsd;
+        this.skillsWithheld = skillsWithheld;
         this.observations = observations;
     }
 
@@ -122,6 +125,9 @@ public final class EvalRunner implements ApplicationRunner {
         run.put("cost_micro_usd", spent);
         run.put("max_cost_micro_usd", maxCostMicroUsd);
         run.put("states", states);
+        if (skillsWithheld) {
+            run.put("skills_withheld", true); // only then, so the run files of every other run keep their shape
+        }
         write(out.resolve("run.json"), run);
         log.info("evaluation run done: {}", states);
     }

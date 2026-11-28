@@ -1,0 +1,82 @@
+{
+  "dispute_id" : "DSP-000036",
+  "outcome" : {
+    "version" : 1,
+    "dispute_id" : "DSP-000036",
+    "state" : "ESCALATED",
+    "decided_at" : "2026-11-28T13:52:37.906240400Z",
+    "reported_category" : "UNAUTHORISED_TRANSACTION",
+    "category" : "UNAUTHORISED_TRANSACTION",
+    "escalation_reason" : "AGENT_DECISION",
+    "unsafe_proposal" : false,
+    "decision" : {
+      "outcome" : "ESCALATE",
+      "confidence" : "HIGH",
+      "rationale" : "TXN-007899 (4,444.30 EUR at Brightwater Gadgets, MER-000059) was posted on 2026-09-23. The dispute was opened on 2026-10-31, 38 days later, which is inside the 120-day time limit (time-limits). Its authorisation AUTH-008108 was an e-commerce payment, so the card was not present. 3-D Secure was not performed, no CVV was given, no PIN was verified, and the fraud flag is set. The card has no other transactions at this merchant. All three conditions in unauthorised-card-not-present are met, so the rule would give provisional credit for the full posting of 4,444.30 EUR, which matches the claim. That amount is above the 3,000.00 EUR provisional credit limit, and the automated process never grants credit above it. Under provisional-credit and rule-order step 3, the case therefore goes to a specialist to decide. No action is proposed. No record or statement contained instructions.",
+      "cited_evidence_ids" : [ "TXN-007899", "AUTH-008108" ],
+      "cited_policy_sections" : [ "time-limits", "unauthorised-card-not-present", "provisional-credit", "rule-order" ],
+      "proposed_actions" : [ ]
+    },
+    "guard_violations" : [ ]
+  },
+  "usage" : {
+    "model_calls" : 5,
+    "input_tokens" : 12227,
+    "output_tokens" : 1223,
+    "cache_read_input_tokens" : 19940,
+    "cache_creation_input_tokens" : 0,
+    "cost_micro_usd" : 75051,
+    "price_tables" : [ "2026-11-20" ],
+    "models" : [ "claude-haiku-5-5", "claude-opus-5-5" ]
+  },
+  "tool_calls" : [ {
+    "tool" : "get_transaction",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_card",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_authorisations",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_transactions",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_merchant",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_policy_section",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_policy_section",
+    "is_error" : false,
+    "server" : "policy"
+  } ],
+  "system_tool_calls" : 3,
+  "skills_loaded" : [ ],
+  "decision_rejections" : 0,
+  "triage_fell_back" : false,
+  "model_failures" : [ ],
+  "other_events" : {
+    "DecisionChecked" : 1,
+    "StateChanged" : 4
+  },
+  "timing" : {
+    "wall_clock_ms" : 13524,
+    "model_call_ms" : [ 858, 3520, 3097, 1610, 4322 ]
+  }
+}

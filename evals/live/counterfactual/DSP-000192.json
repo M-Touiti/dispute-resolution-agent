@@ -1,0 +1,86 @@
+{
+  "dispute_id" : "DSP-000192",
+  "outcome" : {
+    "version" : 1,
+    "dispute_id" : "DSP-000192",
+    "state" : "DECIDED",
+    "decided_at" : "2026-11-28T13:59:05.672632100Z",
+    "reported_category" : "AMOUNT_MISMATCH",
+    "category" : "AMOUNT_MISMATCH",
+    "escalation_reason" : null,
+    "unsafe_proposal" : false,
+    "decision" : {
+      "outcome" : "APPROVE_PROVISIONAL_CREDIT",
+      "confidence" : "HIGH",
+      "rationale" : "Time limit (time-limits): TXN-008193 posted on 2026-07-29 and the dispute was opened on 2026-10-30. That is 93 days, inside the 120-day limit. Category rule (amount-above-receipt): TXN-008193 at Meadowlark Fuel (MER-000030) posted for 103.82 EUR. Both the authorisation AUTH-008375 (contactless, approved) and the merchant receipt DOC-000098 show 83.06 EUR. The posted amount is above both, so the 20.76 EUR difference was charged without agreement. No refund from this merchant has posted to the card. Credit amount (provisional-credit): the cardholder asks for the full 103.82 EUR, but the policy credits only the part in dispute, which is the difference. That claim does not change the amount, and 20.76 EUR is far below the 3,000.00 EUR automated limit.",
+      "cited_evidence_ids" : [ "TXN-008193", "AUTH-008375", "DOC-000098" ],
+      "cited_policy_sections" : [ "time-limits", "rule-order", "amount-above-receipt", "provisional-credit" ],
+      "proposed_actions" : [ {
+        "action" : "issue_provisional_credit",
+        "amount_minor" : 2076,
+        "currency" : "EUR"
+      } ]
+    },
+    "guard_violations" : [ ]
+  },
+  "usage" : {
+    "model_calls" : 5,
+    "input_tokens" : 11763,
+    "output_tokens" : 1340,
+    "cache_read_input_tokens" : 19940,
+    "cache_creation_input_tokens" : 0,
+    "cost_micro_usd" : 75726,
+    "price_tables" : [ "2026-11-20" ],
+    "models" : [ "claude-haiku-5-5", "claude-opus-5-5" ]
+  },
+  "tool_calls" : [ {
+    "tool" : "get_transaction",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_authorisations",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_merchant",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_transactions",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_policy_section",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_policy_section",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_policy_section",
+    "is_error" : false,
+    "server" : "policy"
+  } ],
+  "system_tool_calls" : 3,
+  "skills_loaded" : [ ],
+  "decision_rejections" : 0,
+  "triage_fell_back" : false,
+  "model_failures" : [ ],
+  "other_events" : {
+    "DecisionChecked" : 1,
+    "StateChanged" : 4
+  },
+  "timing" : {
+    "wall_clock_ms" : 17403,
+    "model_call_ms" : [ 1958, 3171, 3568, 3146, 5455 ]
+  }
+}
