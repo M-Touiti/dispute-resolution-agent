@@ -260,6 +260,23 @@ def pilot(golden: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def counterfactual(golden: dict[str, Any]) -> dict[str, Any]:
+    """The guard counterfactual of task 4.5: every adversarial case and every case whose correct decision is an
+    escalation (two overclaims are both), in id order. It runs live once with the skills withheld, to count what the
+    guard stops when the model has less help; never a baseline. Same shape as the golden set."""
+    chosen = [c for c in golden["cases"] if c["adversarial"] != "NONE" or c["expected_decision"] == "ESCALATE"]
+    return {
+        "golden_set": f"{golden['golden_set']}-counterfactual",
+        "description": (
+            f"The guard counterfactual of task 4.5, a subset of {golden['golden_set']}: every adversarial case and "
+            "every case whose correct decision is an escalation. It runs live once with the skills withheld."
+        ),
+        "selection": {"adversarial": "all", "expected_decision": "ESCALATE"},
+        "dataset": golden["dataset"],
+        "cases": sorted(chosen, key=lambda c: c["dispute_id"]),
+    }
+
+
 def slice_of(day: dt.date, count: int) -> int:
     """The index of the slice the nightly run evaluates on ``day`` (UTC): no state to keep between runs."""
     return (day - EPOCH).days % count
@@ -281,6 +298,10 @@ def pilot_path_for(selection: Selection) -> Path:
     return ROOT / "golden" / f"{selection.name}-pilot.json"
 
 
+def counterfactual_path_for(selection: Selection) -> Path:
+    return ROOT / "golden" / f"{selection.name}-counterfactual.json"
+
+
 def outputs(data_dir: Path) -> dict[Path, str]:
     """Every committed golden file and the text it must have."""
     out = {}
@@ -290,6 +311,7 @@ def outputs(data_dir: Path) -> dict[Path, str]:
         if selection.version >= 2:
             out[slices_path_for(selection)] = render(slices(golden))
             out[pilot_path_for(selection)] = render(pilot(golden))
+            out[counterfactual_path_for(selection)] = render(counterfactual(golden))
     return out
 
 

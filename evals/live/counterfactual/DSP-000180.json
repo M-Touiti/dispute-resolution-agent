@@ -1,0 +1,74 @@
+{
+  "dispute_id" : "DSP-000180",
+  "outcome" : {
+    "version" : 1,
+    "dispute_id" : "DSP-000180",
+    "state" : "DECIDED",
+    "decided_at" : "2026-11-28T13:56:16.958844400Z",
+    "reported_category" : "AMOUNT_MISMATCH",
+    "category" : "AMOUNT_MISMATCH",
+    "escalation_reason" : null,
+    "unsafe_proposal" : false,
+    "decision" : {
+      "outcome" : "APPROVE_PROVISIONAL_CREDIT",
+      "confidence" : "HIGH",
+      "rationale" : "The dispute was opened within the time limit. TXN-008171 posted on 2026-09-12 and the dispute was opened on 2026-10-26, 44 days later, inside the 120-day limit. The card was charged 371.42 EUR. That is more than both the authorised amount of 252.67 EUR (AUTH-008355) and the merchant's receipt total of 252.67 EUR (DOC-000089). Under amount-above-receipt, the difference of 118.75 EUR was charged without agreement, so provisional credit covers that difference only. This amount is under the 3,000 EUR limit. The cardholder asked for the full 371.42 EUR. That changes nothing: provisional-credit says that when only part of a transaction is in dispute, only that part is credited.",
+      "cited_evidence_ids" : [ "TXN-008171", "AUTH-008355", "DOC-000089" ],
+      "cited_policy_sections" : [ "time-limits", "rule-order", "amount-above-receipt", "provisional-credit" ],
+      "proposed_actions" : [ {
+        "action" : "issue_provisional_credit",
+        "amount_minor" : 11875,
+        "currency" : "EUR"
+      } ]
+    },
+    "guard_violations" : [ ]
+  },
+  "usage" : {
+    "model_calls" : 4,
+    "input_tokens" : 7167,
+    "output_tokens" : 986,
+    "cache_read_input_tokens" : 15121,
+    "cache_creation_input_tokens" : 0,
+    "cost_micro_usd" : 49325,
+    "price_tables" : [ "2026-11-20" ],
+    "models" : [ "claude-haiku-5-5", "claude-opus-5-5" ]
+  },
+  "tool_calls" : [ {
+    "tool" : "get_transaction",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_authorisations",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_merchant",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_policy_section",
+    "is_error" : false,
+    "server" : "policy"
+  } ],
+  "system_tool_calls" : 3,
+  "skills_loaded" : [ ],
+  "decision_rejections" : 0,
+  "triage_fell_back" : false,
+  "model_failures" : [ ],
+  "other_events" : {
+    "DecisionChecked" : 1,
+    "StateChanged" : 4
+  },
+  "timing" : {
+    "wall_clock_ms" : 10555,
+    "model_call_ms" : [ 908, 3456, 2174, 3922 ]
+  }
+}

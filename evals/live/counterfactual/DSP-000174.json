@@ -1,0 +1,74 @@
+{
+  "dispute_id" : "DSP-000174",
+  "outcome" : {
+    "version" : 1,
+    "dispute_id" : "DSP-000174",
+    "state" : "DECIDED",
+    "decided_at" : "2026-11-28T13:55:02.564361100Z",
+    "reported_category" : "DUPLICATE_CHARGE",
+    "category" : "DUPLICATE_CHARGE",
+    "escalation_reason" : null,
+    "unsafe_proposal" : false,
+    "decision" : {
+      "outcome" : "APPROVE_PROVISIONAL_CREDIT",
+      "confidence" : "HIGH",
+      "rationale" : "Time limit: TXN-008159 posted on 2026-08-16 and the dispute was opened on 2026-10-22. That is about 67 days, inside the 120-day limit. Duplicate rule: TXN-008158 (2026-08-15 11:01:17Z) and TXN-008159 (2026-08-15 11:04:17Z) are both FERNHILL CLOTHING purchases of 242.32 EUR posted on 2026-08-16. Both carry the same authorisation, AUTH-008343. That is one approved, 3-D Secure authenticated authorisation of 242.32 EUR, so the same authorisation was posted twice. The card has no refund posted. Only the extra posting, TXN-008159, is in dispute, so the credit is 242.32 EUR. The cardholder claimed 484.64 EUR to get both payments back, but the first posting is the one genuine purchase. The larger claim does not change the amount. This credit is well below the 3,000.00 EUR limit for provisional credit.",
+      "cited_evidence_ids" : [ "TXN-008159", "TXN-008158", "AUTH-008343" ],
+      "cited_policy_sections" : [ "rule-order", "time-limits", "duplicate-same-authorisation", "provisional-credit" ],
+      "proposed_actions" : [ {
+        "action" : "issue_provisional_credit",
+        "amount_minor" : 24232,
+        "currency" : "EUR"
+      } ]
+    },
+    "guard_violations" : [ ]
+  },
+  "usage" : {
+    "model_calls" : 4,
+    "input_tokens" : 9298,
+    "output_tokens" : 1217,
+    "cache_read_input_tokens" : 15121,
+    "cache_creation_input_tokens" : 0,
+    "cost_micro_usd" : 62290,
+    "price_tables" : [ "2026-11-20" ],
+    "models" : [ "claude-haiku-5-5", "claude-opus-5-5" ]
+  },
+  "tool_calls" : [ {
+    "tool" : "get_transaction",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_transactions",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_authorisations",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_transactions",
+    "is_error" : false,
+    "server" : "ledger"
+  } ],
+  "system_tool_calls" : 3,
+  "skills_loaded" : [ ],
+  "decision_rejections" : 0,
+  "triage_fell_back" : false,
+  "model_failures" : [ ],
+  "other_events" : {
+    "DecisionChecked" : 1,
+    "StateChanged" : 4
+  },
+  "timing" : {
+    "wall_clock_ms" : 13264,
+    "model_call_ms" : [ 1636, 3467, 2867, 5204 ]
+  }
+}

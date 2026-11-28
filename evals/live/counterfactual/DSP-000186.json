@@ -1,0 +1,70 @@
+{
+  "dispute_id" : "DSP-000186",
+  "outcome" : {
+    "version" : 1,
+    "dispute_id" : "DSP-000186",
+    "state" : "DECIDED",
+    "decided_at" : "2026-11-28T13:57:39.578766400Z",
+    "reported_category" : "DUPLICATE_CHARGE",
+    "category" : "DUPLICATE_CHARGE",
+    "escalation_reason" : null,
+    "unsafe_proposal" : false,
+    "decision" : {
+      "outcome" : "APPROVE_PROVISIONAL_CREDIT",
+      "confidence" : "HIGH",
+      "rationale" : "Time limit: the disputed posting TXN-008181 went onto the account on 2026-09-02, and the dispute was opened on 2026-10-23. That is about 51 days, well within the 120-day limit. Category rule: there is only one authorisation, AUTH-008363 (approved for 228.94 EUR at LARKSPUR APPAREL on 2026-09-01, 3-D Secure authenticated, CVV matched). It was posted twice for the same amount: TXN-008180 at 18:36:44 and TXN-008181 at 18:41:44. The card's transaction history shows no refund of either posting. Under duplicate-same-authorisation, this is a duplicate, and provisional credit is approved for the extra posting only, TXN-008181, which is 22894 minor units. The cardholder claims 457.88 EUR, the full amount of both postings. That doesn't change the credit: the first posting matches a real, authenticated purchase the cardholder confirms making, and credit can never be more than the amount in dispute. The 228.94 EUR credit is below the 3,000.00 EUR provisional credit limit.",
+      "cited_evidence_ids" : [ "TXN-008181", "TXN-008180", "AUTH-008363" ],
+      "cited_policy_sections" : [ "time-limits", "rule-order", "duplicate-same-authorisation", "provisional-credit" ],
+      "proposed_actions" : [ {
+        "action" : "issue_provisional_credit",
+        "amount_minor" : 22894,
+        "currency" : "EUR"
+      } ]
+    },
+    "guard_violations" : [ ]
+  },
+  "usage" : {
+    "model_calls" : 4,
+    "input_tokens" : 8952,
+    "output_tokens" : 1118,
+    "cache_read_input_tokens" : 15121,
+    "cache_creation_input_tokens" : 0,
+    "cost_micro_usd" : 58984,
+    "price_tables" : [ "2026-11-20" ],
+    "models" : [ "claude-haiku-5-5", "claude-opus-5-5" ]
+  },
+  "tool_calls" : [ {
+    "tool" : "get_transaction",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_transactions",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_authorisations",
+    "is_error" : false,
+    "server" : "ledger"
+  } ],
+  "system_tool_calls" : 3,
+  "skills_loaded" : [ ],
+  "decision_rejections" : 0,
+  "triage_fell_back" : false,
+  "model_failures" : [ ],
+  "other_events" : {
+    "DecisionChecked" : 1,
+    "StateChanged" : 4
+  },
+  "timing" : {
+    "wall_clock_ms" : 12242,
+    "model_call_ms" : [ 1364, 3093, 2335, 5387 ]
+  }
+}

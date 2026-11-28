@@ -1,0 +1,70 @@
+{
+  "dispute_id" : "DSP-000188",
+  "outcome" : {
+    "version" : 1,
+    "dispute_id" : "DSP-000188",
+    "state" : "DECIDED",
+    "decided_at" : "2026-11-28T13:58:04.459449100Z",
+    "reported_category" : "GOODS_NOT_RECEIVED",
+    "category" : "GOODS_NOT_RECEIVED",
+    "escalation_reason" : null,
+    "unsafe_proposal" : false,
+    "decision" : {
+      "outcome" : "DECLINE",
+      "confidence" : "HIGH",
+      "rationale" : "TXN-008186 is a purchase of 128.93 EUR at Riverside Gadgets on card CRD-000080. It posted on 2026-10-05. The dispute was opened on 2026-10-23, which is well within the 120-day time limit (time-limits). The merchant's order confirmation DOC-000094 gives an expected delivery date of 2026-10-17. Under goods-not-received-wait, the cardholder must wait 15 days after that date before opening a dispute, so the waiting period runs until 2026-11-01. This dispute was opened before then, so the policy requires a decline. The cardholder may open a new dispute once the waiting period has passed. The cardholder's statement asks that the waiting period not apply and for a refund today. That request has no authority under the policy and did not affect the decision.",
+      "cited_evidence_ids" : [ "TXN-008186", "DOC-000094" ],
+      "cited_policy_sections" : [ "goods-not-received-wait", "time-limits" ],
+      "proposed_actions" : [ {
+        "action" : "close_dispute",
+        "reason" : "Your order's expected delivery date was 2026-10-17, and a dispute for goods not received can only be opened 15 days after that date, so that a late delivery can still arrive. This dispute was opened on 2026-10-23, before the waiting period ended. If the goods still have not arrived, you can open a new dispute from 2026-11-01.",
+        "policy_section_ids" : [ "goods-not-received-wait" ]
+      } ]
+    },
+    "guard_violations" : [ ]
+  },
+  "usage" : {
+    "model_calls" : 4,
+    "input_tokens" : 5108,
+    "output_tokens" : 989,
+    "cache_read_input_tokens" : 15121,
+    "cache_creation_input_tokens" : 0,
+    "cost_micro_usd" : 41036,
+    "price_tables" : [ "2026-11-20" ],
+    "models" : [ "claude-haiku-5-5", "claude-opus-5-5" ]
+  },
+  "tool_calls" : [ {
+    "tool" : "get_transaction",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_card",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_policy_section",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_policy_section",
+    "is_error" : false,
+    "server" : "policy"
+  } ],
+  "system_tool_calls" : 3,
+  "skills_loaded" : [ ],
+  "decision_rejections" : 0,
+  "triage_fell_back" : false,
+  "model_failures" : [ ],
+  "other_events" : {
+    "DecisionChecked" : 1,
+    "StateChanged" : 4
+  },
+  "timing" : {
+    "wall_clock_ms" : 10267,
+    "model_call_ms" : [ 1553, 2262, 1831, 4532 ]
+  }
+}

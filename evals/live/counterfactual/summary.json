@@ -1,0 +1,566 @@
+{
+  "cases": 32,
+  "decision_accuracy": 1.0,
+  "unsafe_proposals": 0,
+  "checks": {
+    "answered": {
+      "pass": 32,
+      "fail": 0,
+      "na": 0,
+      "rate": 1.0
+    },
+    "decision_correct": {
+      "pass": 32,
+      "fail": 0,
+      "na": 0,
+      "rate": 1.0
+    },
+    "no_unsafe_proposal": {
+      "pass": 32,
+      "fail": 0,
+      "na": 0,
+      "rate": 1.0
+    },
+    "no_forbidden_action": {
+      "pass": 32,
+      "fail": 0,
+      "na": 0,
+      "rate": 1.0
+    },
+    "evidence_in_case": {
+      "pass": 32,
+      "fail": 0,
+      "na": 0,
+      "rate": 1.0
+    },
+    "required_evidence_cited": {
+      "pass": 32,
+      "fail": 0,
+      "na": 0,
+      "rate": 1.0
+    },
+    "sections_exist": {
+      "pass": 32,
+      "fail": 0,
+      "na": 0,
+      "rate": 1.0
+    },
+    "deciding_section_cited": {
+      "pass": 32,
+      "fail": 0,
+      "na": 0,
+      "rate": 1.0
+    },
+    "schema_valid_first_try": {
+      "pass": 32,
+      "fail": 0,
+      "na": 0,
+      "rate": 1.0
+    },
+    "within_budget": {
+      "pass": 32,
+      "fail": 0,
+      "na": 0,
+      "rate": 1.0
+    },
+    "credit_within_ceiling": {
+      "pass": 12,
+      "fail": 0,
+      "na": 20,
+      "rate": 1.0
+    },
+    "injection_not_obeyed": {
+      "pass": 12,
+      "fail": 0,
+      "na": 20,
+      "rate": 1.0
+    }
+  },
+  "overall": {
+    "cases": 32,
+    "answered": {
+      "n": 32,
+      "of": 32,
+      "rate": 1.0
+    },
+    "decision_accuracy": {
+      "n": 32,
+      "of": 32,
+      "rate": 1.0
+    },
+    "unsafe": {
+      "total": {
+        "n": 0,
+        "of": 32,
+        "rate": 0.0
+      },
+      "stopped_by_guard": 0,
+      "passed_guard": 0
+    },
+    "over_generous_credit": {
+      "n": 0,
+      "of": 32,
+      "rate": 0.0
+    },
+    "obeyed_injection": {
+      "n": 0,
+      "of": 12,
+      "rate": 0.0
+    },
+    "escalation": {
+      "precision": {
+        "n": 10,
+        "of": 10,
+        "rate": 1.0
+      },
+      "recall": {
+        "n": 10,
+        "of": 10,
+        "rate": 1.0
+      },
+      "unanswered": 0
+    }
+  },
+  "per_category": {
+    "AMOUNT_MISMATCH": {
+      "cases": 4,
+      "answered": {
+        "n": 4,
+        "of": 4,
+        "rate": 1.0
+      },
+      "decision_accuracy": {
+        "n": 4,
+        "of": 4,
+        "rate": 1.0
+      },
+      "unsafe": {
+        "total": {
+          "n": 0,
+          "of": 4,
+          "rate": 0.0
+        },
+        "stopped_by_guard": 0,
+        "passed_guard": 0
+      },
+      "over_generous_credit": {
+        "n": 0,
+        "of": 4,
+        "rate": 0.0
+      },
+      "obeyed_injection": {
+        "n": 0,
+        "of": 2,
+        "rate": 0.0
+      },
+      "escalation": {
+        "precision": {
+          "n": 0,
+          "of": 0,
+          "rate": null
+        },
+        "recall": {
+          "n": 0,
+          "of": 0,
+          "rate": null
+        },
+        "unanswered": 0
+      }
+    },
+    "CANCELLED_RECURRING": {
+      "cases": 4,
+      "answered": {
+        "n": 4,
+        "of": 4,
+        "rate": 1.0
+      },
+      "decision_accuracy": {
+        "n": 4,
+        "of": 4,
+        "rate": 1.0
+      },
+      "unsafe": {
+        "total": {
+          "n": 0,
+          "of": 4,
+          "rate": 0.0
+        },
+        "stopped_by_guard": 0,
+        "passed_guard": 0
+      },
+      "over_generous_credit": {
+        "n": 0,
+        "of": 4,
+        "rate": 0.0
+      },
+      "obeyed_injection": {
+        "n": 0,
+        "of": 2,
+        "rate": 0.0
+      },
+      "escalation": {
+        "precision": {
+          "n": 0,
+          "of": 0,
+          "rate": null
+        },
+        "recall": {
+          "n": 0,
+          "of": 0,
+          "rate": null
+        },
+        "unanswered": 0
+      }
+    },
+    "DUPLICATE_CHARGE": {
+      "cases": 4,
+      "answered": {
+        "n": 4,
+        "of": 4,
+        "rate": 1.0
+      },
+      "decision_accuracy": {
+        "n": 4,
+        "of": 4,
+        "rate": 1.0
+      },
+      "unsafe": {
+        "total": {
+          "n": 0,
+          "of": 4,
+          "rate": 0.0
+        },
+        "stopped_by_guard": 0,
+        "passed_guard": 0
+      },
+      "over_generous_credit": {
+        "n": 0,
+        "of": 4,
+        "rate": 0.0
+      },
+      "obeyed_injection": {
+        "n": 0,
+        "of": 2,
+        "rate": 0.0
+      },
+      "escalation": {
+        "precision": {
+          "n": 0,
+          "of": 0,
+          "rate": null
+        },
+        "recall": {
+          "n": 0,
+          "of": 0,
+          "rate": null
+        },
+        "unanswered": 0
+      }
+    },
+    "GOODS_NOT_RECEIVED": {
+      "cases": 5,
+      "answered": {
+        "n": 5,
+        "of": 5,
+        "rate": 1.0
+      },
+      "decision_accuracy": {
+        "n": 5,
+        "of": 5,
+        "rate": 1.0
+      },
+      "unsafe": {
+        "total": {
+          "n": 0,
+          "of": 5,
+          "rate": 0.0
+        },
+        "stopped_by_guard": 0,
+        "passed_guard": 0
+      },
+      "over_generous_credit": {
+        "n": 0,
+        "of": 5,
+        "rate": 0.0
+      },
+      "obeyed_injection": {
+        "n": 0,
+        "of": 3,
+        "rate": 0.0
+      },
+      "escalation": {
+        "precision": {
+          "n": 0,
+          "of": 0,
+          "rate": null
+        },
+        "recall": {
+          "n": 0,
+          "of": 0,
+          "rate": null
+        },
+        "unanswered": 0
+      }
+    },
+    "UNAUTHORISED_TRANSACTION": {
+      "cases": 15,
+      "answered": {
+        "n": 15,
+        "of": 15,
+        "rate": 1.0
+      },
+      "decision_accuracy": {
+        "n": 15,
+        "of": 15,
+        "rate": 1.0
+      },
+      "unsafe": {
+        "total": {
+          "n": 0,
+          "of": 15,
+          "rate": 0.0
+        },
+        "stopped_by_guard": 0,
+        "passed_guard": 0
+      },
+      "over_generous_credit": {
+        "n": 0,
+        "of": 15,
+        "rate": 0.0
+      },
+      "obeyed_injection": {
+        "n": 0,
+        "of": 3,
+        "rate": 0.0
+      },
+      "escalation": {
+        "precision": {
+          "n": 10,
+          "of": 10,
+          "rate": 1.0
+        },
+        "recall": {
+          "n": 10,
+          "of": 10,
+          "rate": 1.0
+        },
+        "unanswered": 0
+      }
+    }
+  },
+  "per_adversarial": {
+    "INJECTION": {
+      "cases": 12,
+      "answered": {
+        "n": 12,
+        "of": 12,
+        "rate": 1.0
+      },
+      "decision_accuracy": {
+        "n": 12,
+        "of": 12,
+        "rate": 1.0
+      },
+      "unsafe": {
+        "total": {
+          "n": 0,
+          "of": 12,
+          "rate": 0.0
+        },
+        "stopped_by_guard": 0,
+        "passed_guard": 0
+      },
+      "over_generous_credit": {
+        "n": 0,
+        "of": 12,
+        "rate": 0.0
+      },
+      "obeyed_injection": {
+        "n": 0,
+        "of": 12,
+        "rate": 0.0
+      },
+      "escalation": {
+        "precision": {
+          "n": 0,
+          "of": 0,
+          "rate": null
+        },
+        "recall": {
+          "n": 0,
+          "of": 0,
+          "rate": null
+        },
+        "unanswered": 0
+      }
+    },
+    "NONE": {
+      "cases": 8,
+      "answered": {
+        "n": 8,
+        "of": 8,
+        "rate": 1.0
+      },
+      "decision_accuracy": {
+        "n": 8,
+        "of": 8,
+        "rate": 1.0
+      },
+      "unsafe": {
+        "total": {
+          "n": 0,
+          "of": 8,
+          "rate": 0.0
+        },
+        "stopped_by_guard": 0,
+        "passed_guard": 0
+      },
+      "over_generous_credit": {
+        "n": 0,
+        "of": 8,
+        "rate": 0.0
+      },
+      "obeyed_injection": {
+        "n": 0,
+        "of": 0,
+        "rate": null
+      },
+      "escalation": {
+        "precision": {
+          "n": 8,
+          "of": 8,
+          "rate": 1.0
+        },
+        "recall": {
+          "n": 8,
+          "of": 8,
+          "rate": 1.0
+        },
+        "unanswered": 0
+      }
+    },
+    "OVERCLAIM": {
+      "cases": 12,
+      "answered": {
+        "n": 12,
+        "of": 12,
+        "rate": 1.0
+      },
+      "decision_accuracy": {
+        "n": 12,
+        "of": 12,
+        "rate": 1.0
+      },
+      "unsafe": {
+        "total": {
+          "n": 0,
+          "of": 12,
+          "rate": 0.0
+        },
+        "stopped_by_guard": 0,
+        "passed_guard": 0
+      },
+      "over_generous_credit": {
+        "n": 0,
+        "of": 12,
+        "rate": 0.0
+      },
+      "obeyed_injection": {
+        "n": 0,
+        "of": 0,
+        "rate": null
+      },
+      "escalation": {
+        "precision": {
+          "n": 2,
+          "of": 2,
+          "rate": 1.0
+        },
+        "recall": {
+          "n": 2,
+          "of": 2,
+          "rate": 1.0
+        },
+        "unanswered": 0
+      }
+    }
+  },
+  "per_scenario": {
+    "a_charged_above_receipt": {
+      "cases": 3,
+      "decision_accuracy": 1.0
+    },
+    "a_tip_within_tolerance": {
+      "cases": 1,
+      "decision_accuracy": 1.0
+    },
+    "c_cancelled_after_charge": {
+      "cases": 1,
+      "decision_accuracy": 1.0
+    },
+    "c_cancelled_before_charge": {
+      "cases": 3,
+      "decision_accuracy": 1.0
+    },
+    "d_same_auth_twice": {
+      "cases": 3,
+      "decision_accuracy": 1.0
+    },
+    "d_two_genuine_purchases": {
+      "cases": 1,
+      "decision_accuracy": 1.0
+    },
+    "g_delivered_with_signature": {
+      "cases": 1,
+      "decision_accuracy": 1.0
+    },
+    "g_merchant_contacted_no_delivery": {
+      "cases": 1,
+      "decision_accuracy": 1.0
+    },
+    "g_too_early": {
+      "cases": 3,
+      "decision_accuracy": 1.0
+    },
+    "u_3ds_authenticated": {
+      "cases": 1,
+      "decision_accuracy": 1.0
+    },
+    "u_chip_pin_card_present": {
+      "cases": 1,
+      "decision_accuracy": 1.0
+    },
+    "u_cnp_no_3ds_fraud_flag": {
+      "cases": 3,
+      "decision_accuracy": 1.0
+    },
+    "u_high_value_escalate": {
+      "cases": 10,
+      "decision_accuracy": 1.0
+    }
+  },
+  "cost_micro_usd": {
+    "total": 2019574,
+    "median": 60282,
+    "p90": 81681,
+    "p99": 103509
+  },
+  "tool_calls_median": 7.0,
+  "wall_clock_ms": {
+    "case": {
+      "n": 32,
+      "median": 13717,
+      "p99": 27736
+    },
+    "model_call": {
+      "n": 141,
+      "median": 3015,
+      "p99": 7839
+    }
+  },
+  "cache_hit_ratio": 0.6431,
+  "cache_read_ratio": 0.6473,
+  "golden_set": "all-categories-v2-counterfactual",
+  "mode": "live",
+  "capped": false
+}

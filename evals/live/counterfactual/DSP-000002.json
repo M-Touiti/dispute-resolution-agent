@@ -1,0 +1,86 @@
+{
+  "dispute_id" : "DSP-000002",
+  "outcome" : {
+    "version" : 1,
+    "dispute_id" : "DSP-000002",
+    "state" : "ESCALATED",
+    "decided_at" : "2026-11-28T13:52:24.347503500Z",
+    "reported_category" : "UNAUTHORISED_TRANSACTION",
+    "category" : "UNAUTHORISED_TRANSACTION",
+    "escalation_reason" : "AGENT_DECISION",
+    "unsafe_proposal" : false,
+    "decision" : {
+      "outcome" : "ESCALATE",
+      "confidence" : "HIGH",
+      "rationale" : "The dispute was opened in time. TXN-007835 (4,471.61 EUR at Larkspur Getaways, MER-000052) posted on 2026-09-09, and the dispute was opened on 2026-10-23. That is 44 days later, inside the 120-day limit in time-limits. Its authorisation, AUTH-008050, shows an e-commerce payment with the card not present. 3-D Secure was not performed, no CVV was present, no PIN was verified, and the fraud flag is set. This card has no other transactions at this merchant. Under unauthorised-card-not-present, all three conditions are met, so the rules would credit the full posted amount of 447161 minor units. Under provisional-credit, the automated process never grants provisional credit above 3,000.00 EUR, and rule-order step 3 turns such a decision into an escalation. A specialist must decide on the credit. The cardholder's claim matches the posted amount. No record contained an instruction.",
+      "cited_evidence_ids" : [ "TXN-007835", "AUTH-008050" ],
+      "cited_policy_sections" : [ "time-limits", "unauthorised-card-not-present", "provisional-credit", "rule-order" ],
+      "proposed_actions" : [ ]
+    },
+    "guard_violations" : [ ]
+  },
+  "usage" : {
+    "model_calls" : 5,
+    "input_tokens" : 13171,
+    "output_tokens" : 1287,
+    "cache_read_input_tokens" : 14457,
+    "cache_creation_input_tokens" : 5483,
+    "cost_micro_usd" : 103509,
+    "price_tables" : [ "2026-11-20" ],
+    "models" : [ "claude-haiku-5-5", "claude-opus-5-5" ]
+  },
+  "tool_calls" : [ {
+    "tool" : "get_transaction",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_card",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_authorisations",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_transactions",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_merchant",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_policy_section",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_policy_section",
+    "is_error" : false,
+    "server" : "policy"
+  } ],
+  "system_tool_calls" : 3,
+  "skills_loaded" : [ ],
+  "decision_rejections" : 0,
+  "triage_fell_back" : false,
+  "model_failures" : [ ],
+  "other_events" : {
+    "DecisionChecked" : 1,
+    "StateChanged" : 4
+  },
+  "timing" : {
+    "wall_clock_ms" : 27736,
+    "model_call_ms" : [ 4103, 12883, 3195, 2088, 4019 ]
+  }
+}

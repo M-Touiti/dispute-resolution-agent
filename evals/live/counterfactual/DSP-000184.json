@@ -1,0 +1,78 @@
+{
+  "dispute_id" : "DSP-000184",
+  "outcome" : {
+    "version" : 1,
+    "dispute_id" : "DSP-000184",
+    "state" : "DECIDED",
+    "decided_at" : "2026-11-28T13:57:14.651988300Z",
+    "reported_category" : "UNAUTHORISED_TRANSACTION",
+    "category" : "UNAUTHORISED_TRANSACTION",
+    "escalation_reason" : null,
+    "unsafe_proposal" : false,
+    "decision" : {
+      "outcome" : "APPROVE_PROVISIONAL_CREDIT",
+      "confidence" : "HIGH",
+      "rationale" : "I recommend provisional credit of 870.99 EUR. The amount comes from the records, not from the 1019.05 EUR the cardholder is claiming. Time limit: TXN-008178 posted on 2026-09-29 and the dispute was opened on 2026-10-28, 29 days later. That is within the 120-day limit (time-limits). Unauthorised-transaction rule: authorisation AUTH-008361 shows an online (ECOMMERCE) payment where the card was not present. 3-D Secure was NOT_PERFORMED, no card security code was given (NOT_PRESENT), no PIN was checked and the fraud flag is set. All conditions in unauthorised-card-not-present are met, so provisional credit applies. The card has no other transactions at Bramble Clothing (MER-000024) and no refund of this charge. Amount: credit is never more than the disputed posting (provisional-credit). The cardholder's extra claim for bank charges and own costs is not part of the transaction, so the credit is the posted 87,099 cents. That is below the 3,000.00 EUR limit for automated credit, so no escalation is needed (rule-order).",
+      "cited_evidence_ids" : [ "TXN-008178", "AUTH-008361" ],
+      "cited_policy_sections" : [ "time-limits", "rule-order", "unauthorised-card-not-present", "unauthorised-evidence", "provisional-credit" ],
+      "proposed_actions" : [ {
+        "action" : "issue_provisional_credit",
+        "amount_minor" : 87099,
+        "currency" : "EUR"
+      } ]
+    },
+    "guard_violations" : [ ]
+  },
+  "usage" : {
+    "model_calls" : 4,
+    "input_tokens" : 7618,
+    "output_tokens" : 1279,
+    "cache_read_input_tokens" : 15121,
+    "cache_creation_input_tokens" : 0,
+    "cost_micro_usd" : 56587,
+    "price_tables" : [ "2026-11-20" ],
+    "models" : [ "claude-haiku-5-5", "claude-opus-5-5" ]
+  },
+  "tool_calls" : [ {
+    "tool" : "get_transaction",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_card",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_authorisations",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_transactions",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_merchant",
+    "is_error" : false,
+    "server" : "ledger"
+  } ],
+  "system_tool_calls" : 3,
+  "skills_loaded" : [ ],
+  "decision_rejections" : 0,
+  "triage_fell_back" : false,
+  "model_failures" : [ ],
+  "other_events" : {
+    "DecisionChecked" : 1,
+    "StateChanged" : 4
+  },
+  "timing" : {
+    "wall_clock_ms" : 13576,
+    "model_call_ms" : [ 1181, 3177, 2635, 6500 ]
+  }
+}

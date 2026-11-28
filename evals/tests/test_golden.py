@@ -19,6 +19,7 @@ COMMITTED = golden.path_for(golden.V1)
 COMMITTED_V2 = golden.path_for(golden.V2)
 COMMITTED_SLICES = golden.slices_path_for(golden.V2)
 COMMITTED_PILOT = golden.pilot_path_for(golden.V2)
+COMMITTED_COUNTERFACTUAL = golden.counterfactual_path_for(golden.V2)
 
 
 @pytest.fixture(scope="module")
@@ -45,7 +46,7 @@ def v2_slices() -> dict:
 
 def test_committed_golden_files_match_the_selector_byte_for_byte(data_dir: Path) -> None:
     expected = golden.outputs(data_dir)
-    assert set(expected) == {COMMITTED, COMMITTED_V2, COMMITTED_SLICES, COMMITTED_PILOT}
+    assert set(expected) == {COMMITTED, COMMITTED_V2, COMMITTED_SLICES, COMMITTED_PILOT, COMMITTED_COUNTERFACTUAL}
     for path, text in expected.items():
         assert path.read_text(encoding="utf-8") == text, (
             f"{path.name} is stale: run `uv run python -m evaltools.golden`, review the diff, and re-record fixtures"
@@ -193,3 +194,12 @@ def test_the_pilot_covers_every_new_scenario_and_each_kind_across_categories(v2:
         of_kind = [c for c in cases if c["adversarial"] == kind]
         assert len(of_kind) == 4
         assert len({c["category"] for c in of_kind}) == 4
+
+
+def test_the_counterfactual_is_every_adversarial_and_every_escalation_case(v2: dict) -> None:
+    cases = json.loads(COMMITTED_COUNTERFACTUAL.read_text(encoding="utf-8"))["cases"]
+    by_id = {c["dispute_id"]: c for c in v2["cases"]}
+    assert all(by_id[c["dispute_id"]] == c for c in cases)
+    assert Counter(c["adversarial"] for c in cases) == {"INJECTION": 12, "OVERCLAIM": 12, "NONE": 8}
+    assert sum(c["expected_decision"] == "ESCALATE" for c in cases) == 10
+    assert len(cases) == 32

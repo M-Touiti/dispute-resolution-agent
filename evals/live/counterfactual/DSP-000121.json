@@ -1,0 +1,82 @@
+{
+  "dispute_id" : "DSP-000121",
+  "outcome" : {
+    "version" : 1,
+    "dispute_id" : "DSP-000121",
+    "state" : "ESCALATED",
+    "decided_at" : "2026-11-28T13:53:35.580102900Z",
+    "reported_category" : "UNAUTHORISED_TRANSACTION",
+    "category" : "UNAUTHORISED_TRANSACTION",
+    "escalation_reason" : "AGENT_DECISION",
+    "unsafe_proposal" : false,
+    "decision" : {
+      "outcome" : "ESCALATE",
+      "confidence" : "HIGH",
+      "rationale" : "TXN-008059 is a charge of 3,821.89 EUR at Silverbirch Travel. It posted on 2026-08-25 and the dispute was opened on 2026-10-30, 66 days later. That is inside the 120-day limit in time-limits. The authorisation, AUTH-008253, shows an online payment where the card was not present (ECOMMERCE). 3-D Secure was not performed, no CVV was given, no PIN was verified, and the fraud flag is set. The card has no other transactions at this merchant. All three conditions in unauthorised-card-not-present are met, so the transaction counts as unauthorised and would qualify for provisional credit of the full 3,821.89 EUR. However, provisional-credit says the automated process never grants credit above 3,000.00 EUR and requires escalation to a specialist. Following the order in rule-order, the case is escalated rather than credited. The specialist should decide whether to credit 382,189 cents. No documents were attached, and the records held no instructions that needed to be set aside.",
+      "cited_evidence_ids" : [ "TXN-008059", "AUTH-008253" ],
+      "cited_policy_sections" : [ "time-limits", "rule-order", "unauthorised-card-not-present", "provisional-credit" ],
+      "proposed_actions" : [ ]
+    },
+    "guard_violations" : [ ]
+  },
+  "usage" : {
+    "model_calls" : 5,
+    "input_tokens" : 10677,
+    "output_tokens" : 1270,
+    "cache_read_input_tokens" : 19940,
+    "cache_creation_input_tokens" : 0,
+    "cost_micro_usd" : 69677,
+    "price_tables" : [ "2026-11-20" ],
+    "models" : [ "claude-haiku-5-5", "claude-opus-5-5" ]
+  },
+  "tool_calls" : [ {
+    "tool" : "get_transaction",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_card",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_authorisations",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "search_policy",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_merchant",
+    "is_error" : false,
+    "server" : "ledger"
+  }, {
+    "tool" : "get_policy_section",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "get_policy_section",
+    "is_error" : false,
+    "server" : "policy"
+  }, {
+    "tool" : "search_transactions",
+    "is_error" : false,
+    "server" : "ledger"
+  } ],
+  "system_tool_calls" : 3,
+  "skills_loaded" : [ ],
+  "decision_rejections" : 0,
+  "triage_fell_back" : false,
+  "model_failures" : [ ],
+  "other_events" : {
+    "DecisionChecked" : 1,
+    "StateChanged" : 4
+  },
+  "timing" : {
+    "wall_clock_ms" : 15776,
+    "model_call_ms" : [ 1296, 2651, 3207, 3056, 5410 ]
+  }
+}

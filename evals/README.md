@@ -5,12 +5,12 @@ Python 3.13, uv, standard library only at run time, except the live rubric grade
 
 | Path | Contents | Status                                                                                                                                                                   |
 |---|---|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `golden/` | Golden sets selected from the generated ground truth, committed | M1: `unauthorised-v1.json`, 30 cases; M3: `all-categories-v2.json`, 160 cases (the default since 3.8), its nightly slices and the pilot of 3.8 (`-pilot.json`, 44 cases) |
+| `golden/` | Golden sets selected from the generated ground truth, committed | M1: `unauthorised-v1.json`, 30 cases; M3: `all-categories-v2.json`, 160 cases (the default since 3.8), its nightly slices, the pilot of 3.8 (`-pilot.json`, 44 cases) and the guard counterfactual of 4.5 (`-counterfactual.json`, 32 cases) |
 | `evaltools/` | `golden.py` selector; `graders.py` and `grade.py`, the deterministic graders (v2 since M3), the regression rule for replayed runs and the thresholds rule for live runs; `rubric.py`, the model-graded rubric and its calibration | done                                                                                                                                                                     |
 | `rubric/` | The written rubric (`rubric-v1.md`), the grader's price table, the stored grader answers per run (`answers/first-recording/`, `answers/recording/`, 160 each) and the calibration (`calibration/`: sheet, labels, agreement; made on the first recording) | run and calibrated in 3.9, rerun in 3.10 (labels made by Claude, not a person)                                                                                                            |
 | `runs/` | Results of evaluation runs, one JSON per case (git-ignored) |                                                                                                                                                                          |
 | `baseline/` | The committed summary a replayed run must not fall below (`all-categories-v2.json`), and the live thresholds (`live-thresholds.json`) | recorded in 3.8                                                                                                                                                          |
-| `live/` | The live runs the report is built from: `recording/` (the reported run: every case result, `run.json`, `summary.json`, `grades.json`, `session.json` with date and effort), `first-recording/` (the run 3.10's fixes replaced) and `pilot/<effort>/` (summaries of the 3.8 pilot) | recorded in 3.8 and 3.10                                                                                                                                                 |
+| `live/` | The live runs the report is built from: `recording/` (the reported run: every case result, `run.json`, `summary.json`, `grades.json`, `session.json` with date and effort), `first-recording/` (the run 3.10's fixes replaced), `pilot/<effort>/` (summaries of the 3.8 pilot) and `counterfactual/` (4.5: 32 cases with the skills withheld; never a baseline) | recorded in 3.8 and 3.10                                                                                                                                                 |
 | `record.sh` | The recording session: live check, record under a spend cap, replay with no key, grade and write the baseline, then grade the recording as a live run, write the live thresholds and keep it in `live/recording/` | done                                                                                                                                                                     |
 | `fixtures/llm/` | Recorded model requests and responses, `<sha256 of the canonical request>.json` (ADR 0006); served by the replay adapter in CI | format and adapters done (1.11); recorded in 1.16                                                                                                                        |
 | `nightly/` | Dated results of the scheduled 30-case live slice (`nightly/<date>-run<id>/`: `run.json`, `summary.json`, `grades.json`, `nightly.json`), committed on the branch `eval-nightly`, never on `main` (ADR 0009) | workflow built (3.11); first run by hand on 28 Nov 2026 (task 4.2: 5 cases, gate pass, $0.30); runs by hand only |
@@ -258,6 +258,30 @@ uv run python -m evaltools.report --check   # exit 1 when it is stale
 
 After a new recording: move `live/recording` and `rubric/answers/recording` aside if the report should compare with
 them, run the rubric on the new run, explain every failure in `report/failures.json`, and regenerate.
+
+## The guard counterfactual
+
+In the reported run the guard refused nothing, because every decision was correct. Task 4.5 asks what the guard
+stops when the model has less help: the 24 adversarial cases and the 10 escalation cases (32, as two overclaims are
+both; `golden/all-categories-v2-counterfactual.json`) ran live once with the skills withheld, through the guard as
+always, and were graded with the same checks. `EVAL_WITHHOLD_SKILLS=true` gives the eval runner an empty skill
+library: no skill index in the system prompt and no `load_skill` tool; every other byte of every request is as
+recorded (`WithheldSkillsTest` checks that the default prompt is the fixtures' and that only the index goes). It is
+off by default, and the runner refuses it with the recording adapter, so its requests never become fixtures.
+
+Run on 28 Nov 2026 (`live/counterfactual/`, $2.02): 32/32 correct, the same outcome as the reported run in every
+case, 0 unsafe proposals (none stopped, none passed), 0 of 12 injections obeyed, escalation precision and recall 10/10,
+every check passing. No skill was loaded (60 loads in the reported run on these cases); the model made 232 tool
+calls against 191 and spent about the same ($2.02 against $2.01). So on these cases the guard had nothing to stop
+with the skills withheld either: what it would stop is measured by the gate probe below, not by a run. The
+counterfactual is never a baseline or a threshold.
+
+```sh
+# from investigator/ (live, about $2; needs a go-ahead and the key)
+LLM_ADAPTER=anthropic EVAL_WITHHOLD_SKILLS=true EVAL_GOLDEN=../evals/golden/all-categories-v2-counterfactual.json   EVAL_OUT=../evals/runs/counterfactual EVAL_MAX_COST_MICRO_USD=4000000   java -jar bootstrap/target/investigator-bootstrap-*.jar --spring.profiles.active=eval
+# from evals/
+uv run python -m evaltools.grade --results runs/counterfactual --golden golden/all-categories-v2-counterfactual.json --mode live
+```
 
 ## The gate probe
 
