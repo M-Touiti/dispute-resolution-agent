@@ -9,7 +9,8 @@ touch money without a human, and is scored by an evaluation suite on every pull 
 
 > **Status: M3 (evidence) complete; `v0.1.0` releases it. M4 (the write-up) in progress: dependencies refreshed
 > (4.1), the first nightly run passed (4.2), the evidence ledger written (4.3), the gate probe in CI (4.4), the guard
-> counterfactual run (4.5), the figures (4.6), the draft of the write-up (4.7) under review.** Progress:
+> counterfactual run (4.5), the figures (4.6), the write-up (4.7) and its fact check (4.8);
+> publication next.** Progress:
 > [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Results

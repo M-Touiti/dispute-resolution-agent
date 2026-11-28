@@ -1,15 +1,16 @@
 # An agent that cannot pay without a person: what the evaluations found
 
-*Draft for review (task 4.7). Every number below is in the generated block at the end, with the file it comes from.*
+*Every number below is in the generated block at the end, with the file it comes from;
+every claim is traced in [the fact check](fact-check.md).*
 
 I built an agent that investigates card disputes: a cardholder says a payment was not theirs, was charged twice,
 never arrived, was cancelled, or was charged at the wrong amount, and the agent reads the records and the bank's
-policy and proposes what to do. It runs on Claude, and it can propose a refund but never make one: a person approves
+policy and proposes what to do. It runs on Claude, and it can propose crediting the cardholder but never do it: a person approves
 every action, and the server that writes checks that approval itself.
 
 This is what the evaluations of that agent found. In short: on 160 test cases the decisions did not fail, the prose
 did; the two hardest failures were a flaw in my own test data and a gap in the instructions I gave the model; and the
-safety checks, which never fired in a live run, are shown working only when they are attacked on purpose. All of it
+policy guard, which never refused a live decision, is shown working only when it is attacked on purpose. All of it
 is in [the repository](../../README.md), with the run files the numbers come from.
 
 ## The system, briefly
@@ -78,7 +79,7 @@ The first live recording, at the end of the first milestone, covered 30 unauthor
 28/30 against the expected decisions. In both misses the model had escalated a case the ground truth said it should
 decide.
 
-Reading those two cases, rather than the scores, showed why. The synthetic data contradicted itself in two ways. Cards
+The two cases showed why. The synthetic data contradicted itself in two ways. Cards
 that had expired were still being used, so the ledger showed payments on a card past its expiry date. And
 cardholders said "I have never shopped there" about merchants where the card's own history showed earlier purchases.
 Faced with records that contradict the claim, the model did what the instructions say: it stopped and asked for a
@@ -132,8 +133,7 @@ result, and it also means the run proves nothing about the guard. So I measured 
 live again with the skills withheld: no checklists, nothing to load. The decisions were 32/32 correct and the same as
 before, with 0/32 unsafe proposals and 0/12 injections obeyed, for $2.02 against $2.01 with the skills. The model made
 232 tool calls where the reported run made 191 on the same cases, and loaded no skill, where the reported run had
-loaded one 60 times. On
-these cases the prompt and the tools were enough, and the guard again had nothing to stop.
+loaded one 60 times. On these cases the prompt and the tools were enough, and the guard again had nothing to stop.
 
 **Under attack.** A gate probe now runs in CI against the full stack, spending nothing, and checks 64/64 attacks
 answer as expected.
@@ -184,14 +184,15 @@ Everything live, from the first recording to the counterfactual, cost $37.89.
 - **Have a person make the calibration labels.** The rubric found the most important failures, and its calibration
   is the weakest part of the evidence. Thirty labels by a person would have made two more criteria publishable or
   shown they are not.
-- **Treat skills like code.** Both faults in the second failure were in text I wrote, and neither had a test. A check
+- **Treat skills like code.** Both faults in the second failure were in text I wrote, and no test checked what it said. A check
   that every claim in a skill is backed by a policy section would have caught the second one before it cost a
   re-recording.
 - **Attack the gate from the first day.** The probe came last, after the live runs had shown nothing to stop. Built
   first, it would have found the claim-bounded credit limit as a matter of course rather than while I was writing
   test data.
 - **Give the reviewer more than the decision.** The guard cannot catch a legal but wrong decision, so the reviewer
-  is the last check, and today they see only the decision and its rationale.
+  is the last check, and today they see the decision, its rationale and the ids it cites, not the records behind
+  them.
 
 ## Limits
 
