@@ -6,9 +6,9 @@ requires-python = ">=3.13"
 # mcp and fastapi are pinned in docs/ROADMAP.md; a bump must pass tests/test_tools_list_contract.py.
 dependencies = [
     "mcp==2.3.0",
-    "fastapi==0.165.0",
+    "fastapi==0.167.0",
     "jsonschema>=4.26.0",
-    "psycopg[binary,pool]==3.3.9",
+    "psycopg[binary,pool]==3.3.10",
     "fastembed==0.9.1",
     "uvicorn>=0.54.0",
     "prometheus-client==0.26.0",
