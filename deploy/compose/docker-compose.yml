@@ -199,7 +199,7 @@ services:
   # Observability (ADR 0008, task 2.12): Prometheus scrapes every service, Tempo keeps the investigator's traces,
   # Grafana shows both with a dashboard provisioned from observability/grafana. All bound to 127.0.0.1.
   prometheus:
-    image: prom/prometheus:v3.16.0
+    image: prom/prometheus:v3.17.0
     command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=2d"]
     volumes:
       - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
